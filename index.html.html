@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -195,13 +194,6 @@ body.shake-screen #game{animation:screenShake .38s linear}
  60%{transform:translate(5px,4px)}
  75%{transform:translate(-3px,2px)}
 }
-@keyframes ominous{
- 0%,100%{transform:translate(0,0) rotate(0);filter:none}
- 20%{transform:translate(2px,-1px) rotate(2deg)}
- 40%{transform:translate(-2px,1px) rotate(-2deg)}
- 60%{transform:translate(1px,2px) rotate(1deg)}
- 80%{transform:translate(-1px,-2px) rotate(-1deg)}
-}
 #fortune.cursed{color:#20151c;text-shadow:2px 2px 5px #5a243f;filter:blur(.45px)}
 @media(max-width:620px){
  #game{padding:9px}
@@ -230,12 +222,12 @@ body.shake-screen #game{animation:screenShake .38s linear}
 </head>
 <body>
 <div id="game">
-<button id="mute">♪ 音 ON</button>
+<button id="mute" type="button">♪ 音 ON</button>
 
 <header>
  <div class="eyebrow">令和九年・新春禁忌企画</div>
  <h1>呪いの六角筒<br><span>— 12本中4本の「死」を避けろ —</span></h1>
- <div class="subtitle">2027 新春おみくじチキンレース　｜　PUSH YOUR LUCK</div>
+ <div class="subtitle">2027 新春おみくじチキンレース ｜ PUSH YOUR LUCK</div>
 </header>
 
 <div class="status">
@@ -251,8 +243,8 @@ body.shake-screen #game{animation:screenShake .38s linear}
   <div id="canvasWrap"><canvas id="scene" width="600" height="420"></canvas></div>
   <div class="ammo-caption">弾倉表示 — 中身の順番は神のみぞ知る</div>
   <div id="ammo"></div>
-  <button class="action" id="drawBtn">覚悟を決めて1本引く</button>
-  <button class="action secondary" id="retreatBtn" disabled>ご利益を持って帰る（撤退）</button>
+  <button class="action" id="drawBtn" type="button">覚悟を決めて1本引く</button>
+  <button class="action secondary" id="retreatBtn" type="button" disabled>ご利益を持って帰る（撤退）</button>
   <div id="omen">筒の中から、何かがこちらを見ている……。</div>
   <div id="message">引くか、帰るか。決めるのはあなた。</div>
  </section>
@@ -282,19 +274,19 @@ body.shake-screen #game{animation:screenShake .38s linear}
    <strong>🧂 透視の塩</strong>
    次の1本の中身を確認<br>
    <span class="stock" id="saltStock">所持：2個</span>
-   <button data-item="salt" id="saltBtn">透視する</button>
+   <button data-item="salt" id="saltBtn" type="button">透視する</button>
   </div>
   <div class="shopItem">
    <strong>⛩️ 巫女の封札</strong>
    次の1本を破棄して公開<br>
    <span class="stock" id="sealStock">所持：2個</span>
-   <button data-item="seal" id="sealBtn">封札を使う</button>
+   <button data-item="seal" id="sealBtn" type="button">封札を使う</button>
   </div>
   <div class="shopItem">
    <strong>💰 倍掛け賽銭</strong>
    次の福のご利益が2倍<br>
    <span class="stock" id="coinStock">所持：1個</span>
-   <button data-item="coin" id="coinBtn">倍掛けする</button>
+   <button data-item="coin" id="coinBtn" type="button">倍掛けする</button>
   </div>
  </div>
 </section>
@@ -328,9 +320,9 @@ body.shake-screen #game{animation:screenShake .38s linear}
   <div id="finalStats"></div>
   <div id="titleName"></div>
   <div id="collection"></div>
-  <button class="action gold" id="saveCard">結果カードを保存</button>
-  <button class="action secondary" id="share">Xで結果をポストする</button>
-  <button class="action" id="restart">もう一度挑戦する</button>
+  <button class="action gold" id="saveCard" type="button">結果カードを保存</button>
+  <button class="action secondary" id="share" type="button">Xで結果をポストする</button>
+  <button class="action" id="restart" type="button">もう一度挑戦する</button>
   <div class="linkbox">
    <strong>⛩ 他の人気ブラウザゲームも遊ぶ ⛩</strong>
    <!-- 差し替え1：異変探しシリーズ過去作その1のURLに変更 -->
@@ -388,34 +380,43 @@ const comments=[
 ];
 
 const state={
- tube:1,fortuneCount:0,totalDraws:0,safeTotal:0,
+ tube:1,fortuneCount:0,totalDraws:0,safeTotal:0,tubeSafe:0,
  safe:8,curse:4,deck:[],payout:0,banked:0,
  best:Number(localStorage.getItem("hexCurseBest")||0),
  items:{salt:2,seal:2,coin:1},
  preview:null,previewUsed:false,doubleNext:false,
- streak:0,highestRisk:0,dead:false,ended:false,
- lastResult:"",lastTitle:"",lastTube:1,anim:0,
- lastMessage:"筒の中から、何かがこちらを見ている……。",
- lastDraw:""
+ streak:0,highestRisk:0,dead:false,ended:false,transitioning:false,
+ lastTitle:"",lastTube:1,drawKick:0
 };
 
 let audioContext=null;
-let heartbeatTimer=null;
 let heartbeatOn=false;
+let nextTubeTimer=null;
 
-function audio(freq=440,duration=.16,type="sine",volume=.06,delay=0){
- if($("mute").dataset.off==="1")return;
+function ensureAudio(){
+ if($("mute").dataset.off==="1")return null;
  try{
   const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return null;
   if(!audioContext)audioContext=new AC();
-  const osc=audioContext.createOscillator();
-  const gain=audioContext.createGain();
-  const t=audioContext.currentTime+delay;
+  if(audioContext.state==="suspended")audioContext.resume();
+  return audioContext;
+ }catch(e){
+  return null;
+ }
+}
+function audio(freq=440,duration=.16,type="sine",volume=.06,delay=0){
+ const ac=ensureAudio();
+ if(!ac)return;
+ try{
+  const osc=ac.createOscillator();
+  const gain=ac.createGain();
+  const t=ac.currentTime+delay;
   osc.type=type;
   osc.frequency.setValueAtTime(freq,t);
   gain.gain.setValueAtTime(volume,t);
   gain.gain.exponentialRampToValueAtTime(.001,t+duration);
-  osc.connect(gain);gain.connect(audioContext.destination);
+  osc.connect(gain);gain.connect(ac.destination);
   osc.start(t);osc.stop(t+duration);
  }catch(e){}
 }
@@ -439,7 +440,7 @@ function curseSound(){
  audio(55,3.2,"sine",.12,1.1);
 }
 function heartbeat(){
- if(heartbeatOn||state.ended)return;
+ if(heartbeatOn||state.ended||!audioContext||audioContext.state!=="running")return;
  heartbeatOn=true;
  audio(65,.16,"sine",.09);
  setTimeout(()=>audio(48,.2,"sine",.07),190);
@@ -449,6 +450,7 @@ $("mute").onclick=()=>{
  const off=$("mute").dataset.off==="1";
  $("mute").dataset.off=off?"0":"1";
  $("mute").textContent=off?"♪ 音 ON":"♪ 音 OFF";
+ if(off)ensureAudio();
 };
 
 function makeDeck(safe,curse){
@@ -468,9 +470,10 @@ function getRisk(){
  const total=state.safe+state.curse;
  return total?state.curse/total:0;
 }
-function getPrizeForSuccess(){
- const idx=Math.min(state.safeTotal,LADDER.length-1);
- return LADDER[idx]*getMultiplier();
+function calcDeltaGain(tubeSafeIdx){
+ const cur=LADDER[Math.min(tubeSafeIdx,LADDER.length-1)]*getMultiplier();
+ const prev=tubeSafeIdx===0?0:LADDER[Math.min(tubeSafeIdx-1,LADDER.length-1)]*getMultiplier();
+ return cur-prev;
 }
 function fmt(n){return "¥"+Math.floor(n).toLocaleString("ja-JP");}
 
@@ -481,14 +484,16 @@ function updateUI(){
  const risk=getRisk();
  $("riskValue").textContent=(risk*100).toFixed(1)+"%";
  $("riskValue").classList.toggle("danger",risk>=.4);
- $("retreatBtn").disabled=state.fortuneCount===0||state.ended;
- $("drawBtn").disabled=state.ended;
+
+ const locked=state.ended||state.transitioning;
+ $("drawBtn").disabled=locked||state.deck.length===0;
+ $("retreatBtn").disabled=locked||state.safeTotal===0;
  $("saltStock").textContent="所持："+state.items.salt+"個";
  $("sealStock").textContent="所持："+state.items.seal+"個";
  $("coinStock").textContent="所持："+state.items.coin+"個";
- $("saltBtn").disabled=state.items.salt<=0||state.ended||state.preview!==null;
- $("sealBtn").disabled=state.items.seal<=0||state.ended||state.safe+state.curse<=0;
- $("coinBtn").disabled=state.items.coin<=0||state.ended||state.doubleNext;
+ $("saltBtn").disabled=locked||state.items.salt<=0||state.preview!==null||state.deck.length===0;
+ $("sealBtn").disabled=locked||state.items.seal<=0||state.deck.length===0;
+ $("coinBtn").disabled=locked||state.items.coin<=0||state.doubleNext;
  drawAmmo();
 }
 function drawAmmo(){
@@ -514,8 +519,10 @@ function drawScene(){
   ctx.fillRect((i*71)%w,(i*113)%h,2,2);
  }
  const risk=getRisk();
- const shake=risk>=.4?Math.sin(Date.now()/43)*4:Math.sin(Date.now()/170)*.6;
- ctx.save();ctx.translate(w/2+shake,h/2+5+shake*.5);
+ if(state.drawKick>0)state.drawKick=Math.max(0,state.drawKick-.08);
+ const kickShake=state.drawKick>0?Math.sin(Date.now()/22)*14*state.drawKick:0;
+ const shake=(risk>=.4?Math.sin(Date.now()/43)*4:Math.sin(Date.now()/170)*.6)+kickShake;
+ ctx.save();ctx.translate(w/2+shake,h/2+5+shake*.35);
  // 影
  ctx.fillStyle="#0003";ctx.beginPath();ctx.ellipse(0,150,150,18,0,0,Math.PI*2);ctx.fill();
  // 六角筒の胴
@@ -559,7 +566,7 @@ function drawScene(){
  ctx.restore();
 
  if(risk>=.6){
-  const g=ctx.createRadialGradient(0,0,80,0,0,390);
+  const g=ctx.createRadialGradient(w/2,h/2,80,w/2,h/2,360);
   g.addColorStop(0,"rgba(70,35,100,0)");
   g.addColorStop(1,"rgba(61,20,88,.48)");
   ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
@@ -568,7 +575,6 @@ function drawScene(){
 }
 
 function setOmen(text){
- state.lastMessage=text;
  $("omen").textContent=text;
 }
 function randomComment(){
@@ -597,9 +603,12 @@ function refillItem(){
 }
 
 function drawOne(){
- if(state.ended)return;
- if(state.deck.length===0)return;
+ if(state.ended||state.transitioning||state.deck.length===0)return;
+ ensureAudio();
+ const riskBeforeDraw=getRisk();
+ state.highestRisk=Math.max(state.highestRisk,riskBeforeDraw);
  state.preview=null;
+ state.drawKick=1;
  const result=removeNext();
  state.totalDraws++;
  state.fortuneCount++;
@@ -607,8 +616,6 @@ function drawOne(){
 
  if(result==="curse"){
   state.curse=Math.max(0,state.curse-1);
-  state.lastDraw="呪い串";
-  state.highestRisk=Math.max(state.highestRisk,getRisk());
   state.payout=0;
   state.streak=0;
   state.dead=true;
@@ -624,17 +631,18 @@ function drawOne(){
  }
 
  state.safe=Math.max(0,state.safe-1);
+ const delta=calcDeltaGain(state.tubeSafe)*(state.doubleNext?2:1);
+ const wasDoubled=state.doubleNext;
+ state.payout+=delta;
+ state.doubleNext=false;
+ state.tubeSafe++;
  state.safeTotal++;
  state.streak++;
- const base=getPrizeForSuccess();
- state.payout=base*(state.doubleNext?2:1);
- state.doubleNext=false;
- state.lastDraw="福串";
- state.highestRisk=Math.max(state.highestRisk,getRisk());
+
  const fortuneNames=["福","中吉","大吉"];
  const chosen=state.safeTotal%4===0?fortuneNames[2]:(state.safeTotal%2===0?fortuneNames[1]:fortuneNames[0]);
  setPaper(chosen,randomComment(),false);
- $("message").textContent="福串！ご利益が "+fmt(state.payout)+" に増えた！";
+ $("message").textContent=(wasDoubled?"【倍掛け成功！】":"")+"福串！ +"+fmt(delta)+"（計 "+fmt(state.payout)+"）";
  setOmen("カランッ……福だ！ だが、まだ筒には呪いが残っている。");
  safeSound();
 
@@ -642,79 +650,90 @@ function drawOne(){
   state.streak=0;
   refillItem();
  }
- updateUI();
 
  if(state.safe===0){
+  state.transitioning=true;
   setOmen("筒の福串をすべて引き切った！ 次の筒へ……");
   $("message").textContent="全福串回収！ 次の筒に進む。";
-  setTimeout(nextTube,1100);
+  updateUI();
+  nextTubeTimer=setTimeout(nextTube,1100);
+  return;
  }
+ updateUI();
 }
 
 function nextTube(){
  if(state.ended)return;
+ state.transitioning=false;
  state.tube++;
+ state.tubeSafe=0;
  const safe=6,curse=6;
  state.safe=safe;state.curse=curse;
  state.deck=makeDeck(safe,curse);
  state.preview=null;
  state.streak=0;
  setPaper("福","第"+state.tube+"筒へ到達。ご利益倍率は"+getMultiplier()+"倍。ここから先は、さらに危険。");
- setOmen("第"+state.tube+"筒。福6本、呪い6本。ご利益は2倍！");
+ setOmen("第"+state.tube+"筒。福6本、呪い6本。ご利益は"+getMultiplier()+"倍！");
  $("message").textContent="新しい筒が現れた。引き続き挑戦するか？";
  updateUI();
 }
 
 function useSalt(){
- if(state.ended||state.items.salt<=0||state.preview!==null)return;
- if(!state.deck.length)return;
+ if(state.ended||state.transitioning||state.items.salt<=0||state.preview!==null||!state.deck.length)return;
+ ensureAudio();
  state.items.salt--;
  state.preview=revealNext();
  state.previewUsed=true;
  itemSound();
- const label=state.preview==="safe"?"福串":"呪い串";
- setOmen("透視結果：次の1本は【"+label+"】。引くか、帰るか。");
+ const label=state.preview==="safe"?"福串（セーフ）":"呪い串（即死！）";
+ setOmen("透視結果：次の1本は【"+label+"】。引くか、封札か、帰るか。");
  $("message").textContent="透視の塩を使用。次の1本の正体がわかった。";
  updateUI();
 }
 function useSeal(){
- if(state.ended||state.items.seal<=0||!state.deck.length)return;
+ if(state.ended||state.transitioning||state.items.seal<=0||!state.deck.length)return;
+ ensureAudio();
  state.items.seal--;
  const result=removeNext();
- state.totalDraws++;
  state.preview=null;
  itemSound();
  if(result==="safe"){
-  state.safe--;
+  state.safe=Math.max(0,state.safe-1);
   setOmen("封札で1本を破棄。中身は福串だった！");
   $("message").textContent="福串を破棄した。ご利益は増えない。";
   setPaper("福・破棄","巫女の封札が串を封じた。得られたはずのご利益は幻となった。");
  }else{
-  state.curse--;
+  state.curse=Math.max(0,state.curse-1);
   setOmen("封札で呪い串を封印！ 命拾いした……。");
   $("message").textContent="呪い串を破棄した。即死を回避！";
   setPaper("呪・封印","危機一髪。封札がなければ、あなたは帰れなかった。",true);
   audio(75,.3,"triangle",.07);
  }
- updateUI();
  if(state.safe===0){
-  setOmen("福串をすべて回収した。次の筒へ……");
-  setTimeout(nextTube,1000);
+  state.transitioning=true;
+  setOmen("筒の福串がすべてなくなった！ 次の筒へ……");
+  updateUI();
+  nextTubeTimer=setTimeout(nextTube,1000);
+  return;
  }
+ updateUI();
 }
 function useCoin(){
- if(state.ended||state.items.coin<=0||state.doubleNext)return;
+ if(state.ended||state.transitioning||state.items.coin<=0||state.doubleNext)return;
+ ensureAudio();
  state.items.coin--;
  state.doubleNext=true;
  itemSound();
- setOmen("倍掛け賽銭を奉納。次に福を引けば、ご利益は2倍！");
- $("message").textContent="次の福串のご利益が2倍になる。";
+ setOmen("倍掛け賽銭を奉納。次に福を引けば、上昇ご利益が2倍！");
+ $("message").textContent="次の福串の上昇ご利益が2倍になる。";
  updateUI();
 }
 
 function finish(survived){
  if(state.ended)return;
+ clearTimeout(nextTubeTimer);
  state.ended=true;
+ state.transitioning=false;
  state.lastTube=state.tube;
  state.banked=survived?state.payout:0;
  if(state.banked>state.best){
@@ -737,10 +756,11 @@ function finish(survived){
  $("titleName").textContent="称号："+title;
  renderCollection();
  updateUI();
- setTimeout(()=>$("resultScreen").style.display="flex",survived?350:500);
+ setTimeout(()=>$("resultScreen").style.display="flex",survived?350:550);
 }
 function retreat(){
- if(state.ended||state.fortuneCount===0)return;
+ if(state.ended||state.transitioning||state.safeTotal===0)return;
+ ensureAudio();
  setOmen("欲を断ち切った。あなたはご利益を持って帰る。");
  $("message").textContent="撤退成功。ご利益 "+fmt(state.payout)+" を持ち帰った。";
  audio(660,.25,"sine",.07);
@@ -752,7 +772,7 @@ const titleDefs=[
  {name:"慎重すぎる参拝者",test:s=>s.fortuneCount<=2&&s.banked>0},
  {name:"50%の壁を越えしギャンブラー",test:s=>s.highestRisk>=.5},
  {name:"呪いの筒の完全制覇者",test:s=>s.tube>=3&&s.banked>0},
- {name:"欲に溺れた哀れな参拝者",test:s=>s.dead&&s.payout===0},
+ {name:"欲に溺れた哀れな参拝者",test:s=>s.dead&&s.banked===0},
  {name:"百万円の夢追い人",test:s=>s.banked>=1000000},
  {name:"塩を信じる者",test:s=>s.items.salt===0&&s.banked>0},
  {name:"巫女の封札コレクター",test:s=>s.items.seal>=4},
@@ -812,36 +832,66 @@ $("share").onclick=()=>{
  "『呪いの六角筒』結果\n"+
  (state.dead?"呪い串で即死！":"無事にご利益を持ち帰った！")+"\n"+
  "持ち帰り："+fmt(state.banked)+"\n"+
- "到達："+state.lastTube+"筒／引いた本数："+state.totalDraws+"\n"+
+ "到達：第"+state.lastTube+"筒／引いた本数："+state.totalDraws+"本\n"+
  "最高危険度："+(state.highestRisk*100).toFixed(1)+"%\n"+
  "称号："+state.lastTitle+"\n"+
  "https://nyanzuuei-droid.github.io/omikuji-rta/\n"+
  "#呪いの六角筒 #2027年おみくじ #個人開発";
  window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(text),"_blank","noopener");
 };
-$("restart").onclick=()=>location.reload();
 
+function initGame(){
+ clearTimeout(nextTubeTimer);
+ state.tube=1;
+ state.fortuneCount=0;
+ state.totalDraws=0;
+ state.safeTotal=0;
+ state.tubeSafe=0;
+ state.safe=8;
+ state.curse=4;
+ state.deck=makeDeck(8,4);
+ state.payout=0;
+ state.banked=0;
+ state.items={salt:2,seal:2,coin:1};
+ state.preview=null;
+ state.previewUsed=false;
+ state.doubleNext=false;
+ state.streak=0;
+ state.highestRisk=0;
+ state.dead=false;
+ state.ended=false;
+ state.transitioning=false;
+ state.lastTube=1;
+ state.drawKick=0;
+ $("resultScreen").style.display="none";
+ setPaper("？？","一度引けば、もう後戻りはできない。欲を出すか、ここで帰るか。",false);
+ setOmen("筒の中から、何かがこちらを見ている……。");
+ $("message").textContent="引くか、帰るか。決めるのはあなた。";
+ updateUI();
+}
+
+$("restart").onclick=initGame;
 $("drawBtn").addEventListener("click",drawOne);
 $("retreatBtn").addEventListener("click",retreat);
 $("saltBtn").addEventListener("click",useSalt);
 $("sealBtn").addEventListener("click",useSeal);
 $("coinBtn").addEventListener("click",useCoin);
 document.addEventListener("keydown",e=>{
- if(e.code==="Space"){
+ if(e.code==="Space"&&!e.repeat){
   e.preventDefault();
-  if(!state.ended)drawOne();
+  if(!state.ended&&!state.transitioning)drawOne();
  }
 });
 
 function riskHeartbeatLoop(){
  const risk=getRisk();
- if(!state.ended&&risk>=.4){
+ if(!state.ended&&!state.transitioning&&risk>=.4){
   heartbeat();
  }
  setTimeout(riskHeartbeatLoop,1250);
 }
 
-updateUI();
+initGame();
 drawScene();
 riskHeartbeatLoop();
 
