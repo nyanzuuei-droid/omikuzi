@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0908">
-<meta name="description" content="カウンター越しに悪霊と1対1のおみくじロシアンルーレット！毎ターンガチャで配られる5種の神器で呪いを押し付けろ！">
+<meta name="description" content="深夜の神社、檜のカウンター越しに占い師と1対1のおみくじロシアンルーレット！全6種の神器で運命をねじ伏せろ。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="呪いの六角筒 — 悪霊と1対1のおみくじ死合 —">
-<meta property="og:description" content="自分で引くか、悪霊に引かせるか。アイテムガチャ×心理戦の1分決着ロシアンルーレット！">
+<meta property="og:title" content="呪いの六角筒 — 占い師と1対1のおみくじ死合 —">
+<meta property="og:description" content="自分で引くか、占い師に引かせるか。全6種の神器×心理戦の1分決着ロシアンルーレット！">
 <meta property="og:image" content="https://nyanzuuei-droid.github.io/omikuzi/ogp.png">
 <meta property="og:url" content="https://nyanzuuei-droid.github.io/omikuzi/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="呪いの六角筒 — 悪霊と1対1のおみくじ死合 —">
-<meta name="twitter:description" content="アイテムガチャ×心理戦の1分決着おみくじロシアンルーレット！">
+<meta name="twitter:title" content="呪いの六角筒 — 占い師と1対1のおみくじ死合 —">
+<meta name="twitter:description" content="全6種の神器×心理戦の1分決着おみくじロシアンルーレット！">
 <meta name="twitter:image" content="https://nyanzuuei-droid.github.io/omikuzi/ogp.png">
-<title>呪いの六角筒 — 悪霊と1対1のおみくじ死合 —</title>
+<title>呪いの六角筒 — 占い師と1対1のおみくじ死合 —</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,7 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 
 .stage-shell{
   position:relative;width:100%;max-width:460px;
-  height:100svh;min-height:640px;max-height:880px;
+  height:100svh;min-height:660px;max-height:900px;
   background:#090706;overflow:hidden;
   user-select:none;-webkit-user-select:none;
   box-shadow:0 0 45px #000;
@@ -48,32 +48,37 @@ canvas#scene{
 /* 最上部ミニマルHUD */
 .hud-top{
   position:absolute;top:0;left:0;right:0;z-index:5;
-  padding:12px 14px 10px;
-  background:linear-gradient(180deg,rgba(7,5,4,.92) 0%,rgba(7,5,4,.58) 76%,transparent 100%);
+  padding:10px 14px 10px;
+  background:linear-gradient(180deg,rgba(7,5,4,.92) 0%,rgba(7,5,4,.56) 76%,transparent 100%);
   pointer-events:none;
 }
 .hud-row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
 .risk-wrap{position:relative;padding-top:11px;display:flex;align-items:baseline;gap:2px;line-height:1}
 .risk-label{
-  position:absolute;top:0;left:2px;font-size:10px;letter-spacing:.16em;color:rgba(245,235,215,.65);
+  position:absolute;top:0;left:2px;font-size:10px;letter-spacing:.16em;color:rgba(245,235,215,.7);
 }
 #riskNum{
-  font-size:clamp(34px,9.5vw,44px);font-weight:900;letter-spacing:-.03em;
+  font-size:clamp(32px,9vw,42px);font-weight:900;letter-spacing:-.03em;
   color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px #000;
 }
-#riskNum.danger{color:#ff4c4c;text-shadow:0 0 18px rgba(255,55,55,.7)}
-.risk-unit{font-size:16px;font-weight:700;color:rgba(255,255,255,.85)}
+#riskNum.danger{color:#ff4c4c;text-shadow:0 0 18px rgba(255,55,55,.75)}
+.risk-unit{font-size:15px;font-weight:700;color:rgba(255,255,255,.85)}
 
 .hud-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
-#muteBtn{
-  pointer-events:auto;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.24);
-  color:#fff;border-radius:999px;padding:3px 10px;font-size:10.5px;font-weight:700;
+.top-controls{display:flex;gap:6px;align-items:center}
+#recordChip{
+  font-size:10px;color:#e9cf91;background:rgba(0,0,0,.5);
+  border:1px solid rgba(228,188,96,.35);border-radius:999px;padding:2px 8px;
 }
-.remain-line{font-size:11.5px;color:rgba(255,255,255,.85)}
-.remain-line strong{font-size:19px;font-weight:900;color:#fff;margin:0 2px}
+#muteBtn{
+  pointer-events:auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);
+  color:#fff;border-radius:999px;padding:2px 9px;font-size:10px;font-weight:700;
+}
+.remain-line{font-size:11px;color:rgba(255,255,255,.88);text-shadow:0 1px 4px #000}
+.remain-line strong{font-size:18px;font-weight:900;color:#fff;margin:0 2px}
 
 .meter-scale{
-  position:relative;margin-top:6px;height:8px;
+  position:relative;margin-top:5px;height:8px;
   border-bottom:1.5px solid rgba(255,255,255,.45);
   display:flex;justify-content:space-between;align-items:flex-end;
 }
@@ -85,60 +90,60 @@ canvas#scene{
 .meter-fill.danger{background:#ff4c4c;box-shadow:0 0 10px #ff3a3a}
 
 .hp-bar-row{
-  display:flex;justify-content:space-between;align-items:center;margin-top:7px;gap:6px;
+  display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:6px;
 }
 .hp-pill{
-  display:flex;align-items:center;gap:5px;background:rgba(12,9,8,.74);
-  border:1px solid rgba(255,255,255,.16);padding:3px 9px;border-radius:999px;
+  display:flex;align-items:center;gap:5px;background:rgba(12,9,8,.76);
+  border:1px solid rgba(255,255,255,.18);padding:3px 9px;border-radius:999px;
 }
-.hp-pill.player{border-color:rgba(98,195,142,.5)}
-.hp-pill.enemy{border-color:rgba(214,82,132,.55)}
-.hp-pill span{color:rgba(255,255,255,.72);font-size:10px}
-.hp-pill strong{font-size:13px;letter-spacing:1.5px}
+.hp-pill.player{border-color:rgba(98,195,142,.55)}
+.hp-pill.enemy{border-color:rgba(218,140,95,.6)}
+.hp-pill span{color:rgba(255,255,255,.78);font-size:10px}
+.hp-pill strong{font-size:12.5px;letter-spacing:1px}
 
-.turn-wrap{text-align:center;margin-top:6px}
+.turn-wrap{text-align:center;margin-top:5px}
 #turnChip{
   display:inline-block;padding:3px 12px;border-radius:999px;
   font-family:"Shippori Mincho",serif;font-size:11.5px;font-weight:800;letter-spacing:.08em;
-  background:rgba(24,62,45,.9);border:1px solid rgba(130,224,175,.55);color:#f3fff6;
+  background:rgba(22,60,44,.92);border:1px solid rgba(130,224,175,.55);color:#f3fff6;
 }
-#turnChip.enemy{background:rgba(76,20,62,.92);border-color:rgba(235,120,215,.6);color:#ffe4fc}
+#turnChip.enemy{background:rgba(66,28,62,.92);border-color:rgba(235,148,215,.6);color:#ffe4fc}
 #turnChip.boost{background:rgba(138,90,16,.95);border-color:#ffd770;color:#fff7d1;box-shadow:0 0 14px rgba(255,210,95,.65)}
 
-/* テーブル上の「悪霊アイテム棚」（相手の手持ちを常時可視化） */
+/* 占い師の手持ちアイテム棚（テーブル奥に最大6枠可視化） */
 .enemy-tray-wrap{
-  position:absolute;top:154px;left:50%;transform:translateX(-50%);z-index:5;
-  width:min(86%,340px);pointer-events:none;text-align:center;
+  position:absolute;top:144px;left:50%;transform:translateX(-50%);z-index:5;
+  width:min(92%,390px);pointer-events:none;text-align:center;
 }
 .tray-caption{
-  font-size:9.5px;letter-spacing:.14em;color:rgba(242,196,232,.85);
-  text-shadow:0 1px 4px #000;margin-bottom:3px;font-weight:700;
+  font-size:9.5px;letter-spacing:.12em;color:rgba(248,225,195,.9);
+  text-shadow:0 1px 5px #000;margin-bottom:3px;font-weight:700;
 }
 .enemy-tray{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:5px;
-  background:rgba(22,12,24,.62);border:1px solid rgba(206,112,188,.35);
+  display:grid;grid-template-columns:repeat(6,1fr);gap:4px;
+  background:rgba(18,12,16,.66);border:1px solid rgba(214,170,115,.4);
   border-radius:8px;padding:4px;backdrop-filter:blur(2px);
 }
 .e-slot{
-  height:40px;border-radius:6px;background:rgba(0,0,0,.35);
+  height:36px;border-radius:5px;background:rgba(0,0,0,.35);
   border:1px dashed rgba(255,255,255,.16);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   transition:all .2s;
 }
 .e-slot.filled{
-  border-style:solid;border-color:rgba(235,152,220,.55);
-  background:linear-gradient(180deg,rgba(78,34,74,.86),rgba(36,15,38,.92));
+  border-style:solid;border-color:rgba(232,175,112,.6);
+  background:linear-gradient(180deg,rgba(62,34,54,.88),rgba(28,14,26,.94));
 }
 .e-slot.active-use{
-  transform:scale(1.16);border-color:#ffdf7a;
-  box-shadow:0 0 16px rgba(255,195,90,.9);
+  transform:scale(1.18);border-color:#ffdf7a;
+  box-shadow:0 0 16px rgba(255,195,90,.95);
 }
-.e-slot span{font-size:16px;line-height:1}
-.e-slot small{font-size:8.5px;color:#f4d8f2;font-weight:700;margin-top:1px}
+.e-slot span{font-size:15px;line-height:1}
+.e-slot small{font-size:7.5px;color:#f5dfc8;font-weight:700;margin-top:1px}
 
 /* 中央おみくじカットイン */
 #slipCutin{
-  position:absolute;left:50%;top:45%;transform:translate(-50%,-50%) scale(.88);
+  position:absolute;left:50%;top:43%;transform:translate(-50%,-50%) scale(.88);
   z-index:9;pointer-events:none;opacity:0;transition:opacity .16s,transform .2s;
   width:min(78%,285px);background:#f6eed9;color:#1b1714;
   border:3px double #9e7e42;padding:12px 14px;text-align:center;
@@ -146,7 +151,7 @@ canvas#scene{
 }
 #slipCutin.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 #slipTitle{
-  font-family:"Shippori Mincho",serif;font-size:29px;font-weight:800;
+  font-family:"Shippori Mincho",serif;font-size:28px;font-weight:800;
   color:var(--red);letter-spacing:.1em;line-height:1.15;
 }
 #slipTitle.cursed{color:#261029;text-shadow:0 0 8px rgba(130,25,85,.5)}
@@ -155,138 +160,157 @@ canvas#scene{
 /* ガチャガチャ＆弾込め演出オーバーレイ */
 #gachaOverlay{
   position:absolute;inset:0;z-index:12;
-  background:rgba(8,6,5,.82);backdrop-filter:blur(3px);
-  display:none;align-items:center;justify-content:center;padding:16px;
+  background:rgba(8,6,5,.84);backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:14px;
 }
 #gachaOverlay.show{display:flex}
 .gacha-box{
-  width:min(94%,360px);background:#1b1511;border:2px solid var(--gold);
-  border-radius:12px;padding:16px 14px;text-align:center;
+  width:min(96%,380px);background:#1b1511;border:2px solid var(--gold);
+  border-radius:12px;padding:15px 12px;text-align:center;
   box-shadow:0 16px 45px #000;
 }
 .gacha-box h3{
-  font-family:"Shippori Mincho",serif;font-size:20px;color:#ffe296;
-  letter-spacing:.1em;margin-bottom:6px;
+  font-family:"Shippori Mincho",serif;font-size:19px;color:#ffe296;
+  letter-spacing:.08em;margin-bottom:5px;
 }
-.gacha-sub{font-size:11.5px;color:#dfd2ba;margin-bottom:12px}
+.gacha-sub{font-size:11px;color:#dfd2ba;margin-bottom:10px}
 .shell-preview{
-  display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 14px;
+  display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:8px 0 12px;
 }
 .stick-badge{
-  padding:6px 10px;border-radius:6px;font-weight:900;font-size:13px;
-  border:1.5px solid;animation:popIn .25s ease both;
+  padding:5px 9px;border-radius:6px;font-weight:900;font-size:12.5px;
+  border:1.5px solid;animation:popIn .24s ease both;
 }
 .stick-badge.safe{background:#214a35;border-color:#78e0a8;color:#eafff2}
 .stick-badge.curse{background:#4d1527;border-color:#ff637d;color:#ffe3e8}
 @keyframes popIn{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
 
-.gacha-reels{
-  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;
-}
+.gacha-reels{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}
 .reel-col{
   background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);
-  border-radius:8px;padding:8px 6px;
+  border-radius:8px;padding:7px 6px;
 }
-.reel-col.player{border-color:rgba(110,210,155,.45)}
-.reel-col.enemy{border-color:rgba(225,110,185,.45)}
-.reel-col strong{display:block;font-size:11px;margin-bottom:6px;color:#f5e7c8}
-.reel-slots{display:flex;justify-content:center;gap:6px}
+.reel-col.player{border-color:rgba(110,210,155,.5)}
+.reel-col.enemy{border-color:rgba(225,145,110,.5)}
+.reel-col strong{display:block;font-size:11px;margin-bottom:5px;color:#f5e7c8}
+.reel-slots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
 .reel-card{
-  width:64px;height:66px;border-radius:8px;background:#29201a;
+  width:68px;height:58px;border-radius:7px;background:#29201a;
   border:1.5px solid var(--gold);display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:2px;
 }
-.reel-card span{font-size:24px;line-height:1}
-.reel-card small{font-size:9px;color:#ffe8a8;font-weight:700}
+.reel-card span{font-size:21px;line-height:1}
+.reel-card small{font-size:8.5px;color:#ffe8a8;font-weight:700}
 
-/* 下部オーバーレイ（自分の可視化アイテム棚＋2択アクション） */
+/* 下部オーバーレイ（自分のアイテム6枠＋2択） */
 .hud-bottom{
   position:absolute;left:0;right:0;bottom:0;z-index:5;
-  padding:16px 12px calc(12px + env(safe-area-inset-bottom,0px));
-  background:linear-gradient(0deg,rgba(7,5,4,.96) 0%,rgba(7,5,4,.78) 74%,transparent 100%);
+  padding:14px 10px calc(11px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(0deg,rgba(7,5,4,.96) 0%,rgba(7,5,4,.82) 78%,transparent 100%);
 }
 #omenLine{
-  text-align:center;font-size:12px;line-height:1.4;color:#f7ead0;
+  text-align:center;font-size:12px;line-height:1.38;color:#f9edd4;
   min-height:32px;display:flex;align-items:center;justify-content:center;
-  margin-bottom:6px;text-shadow:0 1px 6px #000;padding:0 4px;
+  margin-bottom:5px;text-shadow:0 1px 6px #000;padding:0 4px;
 }
 .p-tray-label{
-  display:flex;justify-content:space-between;font-size:9.5px;color:#d6c092;
-  margin-bottom:4px;padding:0 2px;letter-spacing:.08em;
+  display:flex;justify-content:space-between;font-size:9.5px;color:#dcc79a;
+  margin-bottom:4px;padding:0 2px;letter-spacing:.05em;
 }
 .player-tray{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:7px;
 }
 .p-slot{
-  height:56px;border-radius:8px;background:rgba(20,16,13,.65);
-  border:1px dashed rgba(214,174,91,.3);color:#f7eed9;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  padding:3px 2px;transition:transform .1s,border-color .15s,box-shadow .15s;
+  height:44px;border-radius:7px;background:rgba(20,16,13,.66);
+  border:1px dashed rgba(214,174,91,.28);color:#f7eed9;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  padding:3px 5px;transition:transform .1s,border-color .15s;
 }
 .p-slot.filled{
-  border-style:solid;border-color:rgba(228,188,96,.72);
-  background:linear-gradient(180deg,rgba(54,40,26,.92),rgba(28,20,14,.96));
-  box-shadow:0 3px 10px rgba(0,0,0,.55);
+  border-style:solid;border-color:rgba(228,188,96,.74);
+  background:linear-gradient(180deg,rgba(56,41,26,.94),rgba(28,20,14,.97));
+  box-shadow:0 2px 8px rgba(0,0,0,.55);
 }
-.p-slot.filled:hover:not(:disabled){border-color:#fff0a8;transform:translateY(-2px)}
-.p-slot.filled:active:not(:disabled){transform:scale(.95)}
-.p-slot:disabled{opacity:.38;cursor:not-allowed;transform:none}
-.p-slot span{font-size:20px;line-height:1}
-.p-slot strong{font-size:9.5px;font-weight:900;white-space:nowrap}
-.p-slot small{font-size:8px;color:#d9be82;white-space:nowrap}
+.p-slot.filled:hover:not(:disabled){border-color:#fff0a8;transform:translateY(-1px)}
+.p-slot.filled:active:not(:disabled){transform:scale(.96)}
+.p-slot:disabled{opacity:.36;cursor:not-allowed;transform:none}
+.p-slot .ico{font-size:19px;line-height:1;flex:0 0 auto}
+.p-slot .txt{text-align:left;min-width:0}
+.p-slot strong{display:block;font-size:10px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-slot small{display:block;font-size:8px;color:#dec389;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .act-btn{
-  border-radius:10px;padding:11px 6px;color:#fff;font-weight:900;font-size:14px;
-  line-height:1.22;border:1.5px solid rgba(255,255,255,.28);
+  border-radius:10px;padding:10px 6px;color:#fff;font-weight:900;font-size:14px;
+  line-height:1.2;border:1.5px solid rgba(255,255,255,.28);
   transition:transform .1s,box-shadow .15s;
 }
-.act-btn small{display:block;font-size:10px;font-weight:700;opacity:.9;margin-top:2px}
+.act-btn small{display:block;font-size:10px;font-weight:700;opacity:.92;margin-top:2px}
 .act-btn:active{transform:translateY(2px)}
-.act-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.act-btn:disabled{opacity:.34;cursor:not-allowed;transform:none}
 .btn-self{background:linear-gradient(180deg,#2d664a,#1a402e);box-shadow:0 4px 14px rgba(0,0,0,.6)}
 .btn-enemy{background:linear-gradient(180deg,#c4352d,#7d1b18);box-shadow:0 4px 14px rgba(0,0,0,.6)}
 .act-btn.boosted{border-color:#ffe082;box-shadow:0 0 18px rgba(255,204,77,.75)}
 .hint-caption{
-  text-align:center;font-size:9.5px;color:rgba(255,255,255,.62);margin-top:6px;
+  text-align:center;font-size:9.5px;color:rgba(255,255,255,.62);margin-top:5px;
 }
 
 /* モーダル */
 .modal{
   position:absolute;inset:0;z-index:16;
   background:rgba(9,7,6,.88);backdrop-filter:blur(4px);
-  display:none;align-items:center;justify-content:center;padding:16px;overflow:auto;
+  display:none;align-items:center;justify-content:center;padding:14px;overflow:auto;
 }
 .modal.show{display:flex}
 .modal-card{
-  width:100%;max-width:390px;background:var(--paper);color:var(--ink);
-  border:4px double #9f7938;border-radius:10px;padding:16px 15px;text-align:center;
-  box-shadow:0 18px 50px #000;
+  width:100%;max-width:395px;background:var(--paper);color:var(--ink);
+  border:4px double #9f7938;border-radius:10px;padding:15px 14px;text-align:center;
+  box-shadow:0 18px 50px #000;max-height:100%;overflow:auto;
 }
 .modal-card .eyebrow{font-size:10px;letter-spacing:.22em;color:var(--red);font-weight:900}
 .modal-card h1,.modal-card h2{
   font-family:"Shippori Mincho",serif;font-weight:800;color:var(--red);margin:4px 0 6px;
 }
-.modal-card h1{font-size:27px}
-.modal-card h2{font-size:24px}
-.modal-card p{font-size:12px;line-height:1.65;color:#392f24;margin:5px 0}
+.modal-card h1{font-size:26px}
+.modal-card h2{font-size:23px}
+.modal-card p{font-size:12px;line-height:1.6;color:#392f24;margin:5px 0}
 .rule-list{
   text-align:left;background:#ebe0c5;border:1px solid #c3ad7e;border-radius:6px;
-  padding:8px 10px;font-size:11px;line-height:1.65;margin:8px 0;color:#2e251b;
+  padding:8px 10px;font-size:10.8px;line-height:1.65;margin:8px 0;color:#2e251b;
 }
+
+/* 悔しさを煽る「敗因／勝因ボックス」 */
+.cause-box{
+  text-align:left;margin:8px 0;padding:8px 10px;border-radius:7px;font-size:11.5px;line-height:1.55;
+  border:1.5px solid #a8322c;background:#f9e6e2;color:#541513;
+}
+.cause-box.win{
+  border-color:#2c6648;background:#e5f3ea;color:#173d29;
+}
+.cause-box strong{display:block;font-size:12px;margin-bottom:2px}
+.record-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0;
+}
+.rec-cell{
+  background:#fff8e8;border:1px solid #c9b282;border-radius:6px;padding:5px 3px;
+}
+.rec-cell span{display:block;font-size:9px;color:#735e3b}
+.rec-cell strong{font-size:14px;font-weight:900;color:#241c15}
+.rec-cell.lose-cell strong{color:#b82522}
+
 .m-btn{
-  width:100%;padding:11px;border-radius:8px;margin-top:7px;font-weight:900;font-size:14.5px;
+  width:100%;padding:10px;border-radius:8px;margin-top:6px;font-weight:900;font-size:14px;
   border:2px solid #49201c;background:var(--red);color:#fff7e3;box-shadow:0 3px 0 #5b1b18;
 }
 .m-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #5b1b18}
 .m-btn.gold{background:#9b742a;border-color:#5d4414;box-shadow:0 3px 0 #533b11}
 .m-btn.dark{background:#274736;border-color:#152c20;box-shadow:0 3px 0 #13281d}
-#titleBadge{font-size:16px;font-weight:900;color:#855c18;margin:5px 0}
-#collection{font-size:10.5px;line-height:1.7;text-align:left;margin:7px 0;background:#ede2c8;padding:6px 8px;border-radius:6px}
+#titleBadge{font-size:15px;font-weight:900;color:#855c18;margin:4px 0}
+#collection{font-size:10px;line-height:1.65;text-align:left;margin:6px 0;background:#ede2c8;padding:6px 8px;border-radius:6px}
 #collection .unlocked{color:#916015;font-weight:900}
 #collection .locked{color:#8c8270}
 .linkbox{
-  margin-top:9px;padding:7px 9px;background:#e6d7b6;border:1px solid #b59c6a;
+  margin-top:8px;padding:7px 9px;background:#e6d7b6;border:1px solid #b59c6a;
   border-radius:6px;text-align:left;font-size:11px;
 }
 .linkbox strong{display:block;text-align:center;font-family:"Shippori Mincho",serif;margin-bottom:3px;font-size:12px}
@@ -319,8 +343,8 @@ canvas#scene{
 #confetti{position:fixed;inset:0;z-index:25;pointer-events:none}
 
 @media(min-width:840px){
-  .layout{flex-direction:row;align-items:center;justify-content:center;padding:16px 20px;gap:34px}
-  .stage-shell{width:430px;height:min(840px,calc(100svh - 32px));border:2px solid #3d3124;border-radius:14px}
+  .layout{flex-direction:row;align-items:center;justify-content:center;padding:14px 20px;gap:34px}
+  .stage-shell{width:430px;height:min(860px,calc(100svh - 28px));border:2px solid #3d3124;border-radius:14px}
 }
 </style>
 </head>
@@ -330,7 +354,7 @@ canvas#scene{
     <canvas id="scene"></canvas>
     <div id="flashOverlay"></div>
 
-    <!-- 最上部HUD -->
+    <!-- 最上部ミニマルHUD -->
     <div class="hud-top">
       <div class="hud-row">
         <div class="risk-wrap">
@@ -338,7 +362,10 @@ canvas#scene{
           <span id="riskNum">50.0</span><span class="risk-unit">%</span>
         </div>
         <div class="hud-right">
-          <button id="muteBtn" type="button">🔊 音ON</button>
+          <div class="top-controls">
+            <span id="recordChip">0勝 0敗</span>
+            <button id="muteBtn" type="button">🔊 音ON</button>
+          </div>
           <div class="remain-line">残り <strong id="remainCount">6</strong> 本（福<span id="safeNum">3</span>・呪<span id="curseNum">3</span>）</div>
         </div>
       </div>
@@ -346,15 +373,15 @@ canvas#scene{
         <div class="meter-fill" id="meterFill" style="width:50%"></div>
       </div>
       <div class="hp-bar-row">
-        <div class="hp-pill player"><span>あなた</span><strong id="playerHp">🛡️🛡️🛡️</strong></div>
-        <div class="hp-pill enemy"><span>悪霊</span><strong id="enemyHp">👹👹👹</strong></div>
+        <div class="hp-pill player"><span>あなた</span><strong id="playerHp">🛡️🛡️🛡️🛡️</strong></div>
+        <div class="hp-pill enemy"><span>占い師</span><strong id="enemyHp">🔮🔮🔮🔮</strong></div>
       </div>
-      <div class="turn-wrap"><div id="turnChip">あなたの番 — 悪霊と対峙中</div></div>
+      <div class="turn-wrap"><div id="turnChip">あなたの番 — 占い師と対峙中</div></div>
     </div>
 
-    <!-- 悪霊の手持ちアイテム棚（可視化） -->
+    <!-- 占い師の手持ちアイテム棚（テーブル奥に最大6枠可視化） -->
     <div class="enemy-tray-wrap">
-      <div class="tray-caption" id="enemyTrayCap">悪霊の手持ちアイテム（最大4）</div>
+      <div class="tray-caption" id="enemyTrayCap">占い師の手持ち神器（0/6）</div>
       <div class="enemy-tray" id="enemyTray"></div>
     </div>
 
@@ -372,22 +399,22 @@ canvas#scene{
         <div class="shell-preview" id="shellPreview"></div>
         <div class="gacha-reels" id="gachaReels" style="display:none">
           <div class="reel-col player">
-            <strong>あなたのガチャ</strong>
+            <strong id="pReelTitle">あなたの神器支給</strong>
             <div class="reel-slots" id="playerReel"></div>
           </div>
           <div class="reel-col enemy">
-            <strong>悪霊のガチャ</strong>
+            <strong id="eReelTitle">占い師の神器支給</strong>
             <div class="reel-slots" id="enemyReel"></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 下部操作HUD（自分のアイテム棚＋2択） -->
+    <!-- 下部操作HUD（自分のアイテム6枠＋2択） -->
     <div class="hud-bottom">
-      <div id="omenLine">悪霊「フフフ……神器ガチャで勝負だ」</div>
+      <div id="omenLine">占い師「ようこそ深夜の社へ。おみくじで今年の命運を決めよう」</div>
       <div class="p-tray-label">
-        <span>あなたの手持ちアイテム（タップで使用）</span>
+        <span>あなたの神器（タップで使用・最大6枠）</span>
         <span id="statusBadge"></span>
       </div>
       <div class="player-tray" id="playerTray"></div>
@@ -397,41 +424,54 @@ canvas#scene{
           <small id="selfSub">福なら連続行動！</small>
         </button>
         <button class="act-btn btn-enemy" id="enemyBtn" type="button">
-          悪霊に引かせる
+          占い師に引かせる
           <small id="enemySub">呪いなら1ダメージ！</small>
         </button>
       </div>
-      <div class="hint-caption">悪霊タップ＝相手に引かせる ／ 筒タップ＝自分で引く（PC: ↑↓ / 1・2）</div>
+      <div class="hint-caption">占い師タップ＝相手に引かせる ／ 筒タップ＝自分で引く（PC: ↑↓ / 1・2）</div>
     </div>
 
     <!-- タイトルモーダル -->
     <div class="modal show" id="startModal">
       <div class="modal-card">
-        <div class="eyebrow">2027 新春・一発勝負</div>
+        <div class="eyebrow">2027 新春・深夜の社</div>
         <h1>呪いの六角筒</h1>
-        <p>カウンター越しに<strong>悪霊</strong>と1対1のおみくじロシアンルーレット。<br>装填ごとに<strong>お互いガチャでランダムアイテムを獲得！</strong></p>
+        <p>檜のカウンター越しに<strong>神社の占い師</strong>と1対1のおみくじ死合。<br>体力は<strong>4対4</strong>。装填ごとに<strong>2〜4個の神器</strong>が支給される！</p>
         <div class="rule-list">
           ・<b>自分で引く</b>：福串なら<b>連続行動</b>！呪いなら被弾。<br>
-          ・<b>悪霊に引かせる</b>：呪い串なら<b>悪霊にダメージ</b>！<br>
-          ・<b>全5種のガチャ神器</b>：🧂透視 / ⛩️封札 / 💰倍掛け / 🍵回復 / 📿手縛り（相手スキップ）<br>
-          ・悪霊も手元のアイテムを使ってくるぞ！
+          ・<b>占い師に引かせる</b>：呪い串なら<b>占い師にダメージ</b>！<br>
+          ・<b>全6種の神器（運ゲー防止の偏り補正あり）</b>：<br>
+           🧂透視 / ⛩️封札 / 🪞八咫鏡(福⇄呪反転)<br>
+           💰倍掛け(2ダメ) / 🍵御神酒(回復) / 📿数珠(相手スキップ)
         </div>
-        <button class="m-btn" id="startBtn" type="button">対峙する（ガチャ開始）</button>
+        <button class="m-btn" id="startBtn" type="button">席に着く（勝負開始）</button>
       </div>
     </div>
 
     <!-- リザルトモーダル -->
     <div class="modal" id="resultModal">
       <div class="modal-card">
-        <div class="eyebrow">THE END — 死合決着</div>
-        <h2 id="resultHeading">悪霊撃破・大吉奪還！</h2>
+        <div class="eyebrow">THE END — 占い決着</div>
+        <h2 id="resultHeading">占い師撃破・大吉奪還！</h2>
         <p id="resultMessage">見事、2027年の大吉を掴み取った。</p>
+
+        <div class="cause-box" id="causeBox">
+          <strong id="causeTitle">【敗因分析】</strong>
+          <span id="causeDetail"></span>
+        </div>
+
+        <div class="record-grid">
+          <div class="rec-cell"><span>通算勝利</span><strong id="recWins">0勝</strong></div>
+          <div class="rec-cell lose-cell"><span>通算敗北</span><strong id="recLosses">0敗</strong></div>
+          <div class="rec-cell"><span>勝率</span><strong id="recRate">0%</strong></div>
+        </div>
+
         <p id="finalStats"></p>
         <div id="titleBadge"></div>
         <div id="collection"></div>
         <button class="m-btn gold" id="saveCard" type="button">結果カードを保存</button>
         <button class="m-btn dark" id="shareBtn" type="button">Xで結果をポストする</button>
-        <button class="m-btn" id="restartBtn" type="button">もう1戦やる（即リトライ）</button>
+        <button class="m-btn" id="restartBtn" type="button">もう1戦やる（即リベンジ）</button>
         <div class="linkbox">
           <strong>⛩ 他の人気ブラウザゲームも遊ぶ ⛩</strong>
           <!-- 差し替え1：異変探しシリーズ過去作その1のURLに変更 -->
@@ -475,30 +515,45 @@ const $=id=>document.getElementById(id);
 const shell=$("stageShell");
 const canvas=$("scene"),ctx=canvas.getContext("2d");
 
-/* ガチャで出る全5種類の神器 */
+/* リアル神社背景画像（同じフォルダに bg_shrine.jpg を配置） */
+const bgImg=new Image();
+let bgLoaded=false;
+bgImg.onload=()=>{bgLoaded=true;};
+bgImg.onerror=()=>{bgLoaded=false;};
+bgImg.src="bg_shrine.jpg";
+
+/* 全6種の神器（3カテゴリで偏りを制御し、運ゲー化を防止） */
 const ITEM_DEFS={
-  salt:{id:"salt",icon:"🧂",name:"透視の塩",short:"次を覗く"},
-  seal:{id:"seal",icon:"⛩️",name:"巫女の封札",short:"1本破棄"},
-  coin:{id:"coin",icon:"💰",name:"倍掛け賽銭",short:"ダメ2倍"},
-  sake:{id:"sake",icon:"🍵",name:"御神酒",short:"HP+1回復"},
-  beads:{id:"beads",icon:"📿",name:"数珠縛り",short:"相手1回休み"}
+  salt:  {id:"salt",  icon:"🧂",name:"透視の塩",  short:"次を覗く",   cat:"info"},
+  seal:  {id:"seal",  icon:"⛩️",name:"巫女の封札",short:"1本破棄",    cat:"info"},
+  mirror:{id:"mirror",icon:"🪞",name:"八咫鏡",    short:"福⇄呪 反転", cat:"info"},
+  coin:  {id:"coin",  icon:"💰",name:"倍掛け賽銭",short:"ダメ2倍",    cat:"tactic"},
+  beads: {id:"beads", icon:"📿",name:"数珠縛り",  short:"相手1回休み",cat:"tactic"},
+  sake:  {id:"sake",  icon:"🍵",name:"御神酒",    short:"HP+1回復",   cat:"heal"}
 };
-const ITEM_POOL=["salt","seal","coin","sake","beads"];
-const MAX_SLOTS=4;
+const INFO_POOL=["salt","seal","mirror"];
+const TACTIC_POOL=["coin","beads"];
+const ALL_POOL=["salt","seal","mirror","coin","beads","sake"];
+const MAX_SLOTS=6;
 
 const state={
   started:false,ended:false,won:false,busy:false,
-  playerHp:3,enemyHp:3,maxHp:3,
+  playerHp:4,enemyHp:4,maxHp:4,
   round:0,turn:"player",
   safe:0,curse:0,deck:[],
   playerItems:[],enemyItems:[],
   peeked:null,enemyPeeked:null,
   doubleDmg:false,enemySkip:false,playerSkip:false,
   activeEnemySlot:-1,
-  startTime:0,elapsedMs:0,turns:0,comboKills:0,
-  wins:Number(localStorage.getItem("hexDuelWins")||0),
-  streak:Number(localStorage.getItem("hexDuelStreak")||0),
-  lastTitle:"",
+  startTime:0,elapsedMs:0,turns:0,comboKills:0,mirrorKills:0,
+  /* 通算成績（勝敗・連勝・連敗を永続保存） */
+  wins:Number(localStorage.getItem("hexDuelWins2")||0),
+  losses:Number(localStorage.getItem("hexDuelLosses2")||0),
+  winStreak:Number(localStorage.getItem("hexDuelWStreak2")||0),
+  loseStreak:Number(localStorage.getItem("hexDuelLStreak2")||0),
+  /* 敗因分析用ログ */
+  lastFatal:{actor:"",target:"",risk:0,boosted:false,wasBound:false,selfMissCount:0,mirrorUsed:0},
+  lastTitle:"",lastCause:"",
   anim:{type:null,t:0,stickType:"safe"},
   enemyHurt:0,playerHurt:0,hoverZone:null
 };
@@ -506,26 +561,13 @@ const state={
 let W=430,H=780,dpr=1;
 let audioCtx=null,muted=false,heartbeatOn=false;
 let timers=[];
-let woodPatternCanvas=null;
 
 function later(fn,ms){const id=setTimeout(fn,ms);timers.push(id);return id;}
 function clearTimers(){timers.forEach(clearTimeout);timers=[];}
 
-/* 質感向上用：オフスクリーン木目＆ノイズ生成 */
-function buildWoodGrain(){
-  const c=document.createElement("canvas");c.width=128;c.height=128;
-  const g=c.getContext("2d");
-  for(let i=0;i<600;i++){
-    g.fillStyle=`rgba(${30+Math.random()*30},${15+Math.random()*18},8,${.03+Math.random()*.06})`;
-    g.fillRect(Math.random()*128,Math.random()*128,1+Math.random()*2,4+Math.random()*18);
-  }
-  woodPatternCanvas=c;
-}
-buildWoodGrain();
-
 function resize(){
   const r=shell.getBoundingClientRect();
-  W=Math.max(300,r.width);H=Math.max(580,r.height);
+  W=Math.max(300,r.width);H=Math.max(600,r.height);
   dpr=Math.min(window.devicePixelRatio||1,2);
   canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -558,6 +600,7 @@ const soundTick=()=>tone(520+Math.random()*280,.04,"triangle",.045);
 const soundGachaDone=()=>{tone(660,.1,"sine",.07);tone(990,.18,"sine",.07,.08);};
 const soundPull=()=>{tone(210,.06,"triangle",.07,0,150);tone(580,.08,"triangle",.05,.06);tone(820,.09,"sine",.04,.12);};
 const soundItem=()=>{tone(880,.1,"sine",.07);tone(1320,.18,"sine",.05,.07);};
+const soundMirror=()=>{tone(740,.12,"sine",.07,0,1180);tone(1180,.16,"triangle",.05,.08,660);};
 const soundSafe=()=>[523,659,784].forEach((f,i)=>tone(f,.2,"sine",.06,i*.08));
 const soundHeal=()=>[440,554,659,880].forEach((f,i)=>tone(f,.18,"triangle",.055,i*.07));
 const soundCurse=heavy=>{
@@ -605,6 +648,44 @@ function showSlip(title,sub,cursed=false,ms=1050){
   later(()=>$("slipCutin").classList.remove("show"),ms);
 }
 
+/* ==================================================
+   脱・運ゲー スマート抽選（最低2個〜最大4個・偏り防止）
+   ================================================== */
+function drawSmartItems(count,currentHand,hp,maxHp){
+  const res=[];
+  const countInAll=id=>currentHand.filter(x=>x===id).length+res.filter(x=>x===id).length;
+  const canTake=id=>!res.includes(id)&&countInAll(id)<2;
+
+  /* 1枠目：必ず「情報・操作枠（透視・封札・八咫鏡）」から1つ保証 → 運ゲー防止 */
+  const infoChoices=INFO_POOL.filter(canTake);
+  if(res.length<count&&infoChoices.length){
+    res.push(pick(infoChoices));
+  }
+
+  /* 2枠目：HPが減っているなら回復を優先候補に、満タンなら攻防枠（倍掛け・数珠）を保証 */
+  if(res.length<count){
+    if(hp<=maxHp-2&&canTake("sake")&&Math.random()<.65){
+      res.push("sake");
+    }else{
+      const tacChoices=TACTIC_POOL.filter(canTake);
+      if(tacChoices.length)res.push(pick(tacChoices));
+    }
+  }
+
+  /* 3〜4枠目：重複なし＆HP満タン時の御神酒過多を避けてバランス補充 */
+  while(res.length<count){
+    let pool=ALL_POOL.filter(canTake);
+    if(hp===maxHp){
+      const noHeal=pool.filter(x=>x!=="sake");
+      if(noHeal.length&&Math.random()<.7)pool=noHeal;
+    }
+    if(!pool.length)pool=ALL_POOL.filter(id=>!res.includes(id));
+    if(!pool.length)pool=ALL_POOL;
+    res.push(pick(pool));
+  }
+  return res;
+}
+
 /* HUD＆可視化アイテム棚の描画 */
 function renderTicks(total){
   const scale=$("meterScale");
@@ -617,7 +698,7 @@ function renderTicks(total){
 function renderItemTrays(){
   const canAct=state.started&&!state.ended&&!state.busy&&state.turn==="player"&&state.deck.length>0;
 
-  /* 悪霊のアイテム棚（奥に可視化） */
+  /* 占い師のアイテム棚（奥に最大6枠可視化） */
   const eTray=$("enemyTray");eTray.innerHTML="";
   for(let i=0;i<MAX_SLOTS;i++){
     const id=state.enemyItems[i];
@@ -625,17 +706,17 @@ function renderItemTrays(){
     div.className="e-slot"+(id?" filled":"")+(state.activeEnemySlot===i?" active-use":"");
     if(id){
       const def=ITEM_DEFS[id];
-      div.innerHTML=`<span>${def.icon}</span><small>${def.name.slice(0,4)}</small>`;
+      div.innerHTML=`<span>${def.icon}</span><small>${def.name.slice(0,3)}</small>`;
     }else{
-      div.innerHTML=`<small style="opacity:.35">空</small>`;
+      div.innerHTML=`<small style="opacity:.28">・</small>`;
     }
     eTray.appendChild(div);
   }
   $("enemyTrayCap").textContent=state.enemySkip
-    ?"📿 悪霊は数珠で縛られている！（次ターン休み）"
-    :`悪霊の手持ちアイテム（${state.enemyItems.length}/${MAX_SLOTS}）`;
+    ?"📿 占い師は数珠で縛られている！（次ターン1回休み）"
+    :`占い師の手持ち神器（${state.enemyItems.length}/${MAX_SLOTS}）`;
 
-  /* 自分のアイテム棚（手前に可視化・タップ発動） */
+  /* 自分のアイテム棚（手前に最大6枠可視化・タップ発動） */
   const pTray=$("playerTray");pTray.innerHTML="";
   for(let i=0;i<MAX_SLOTS;i++){
     const id=state.playerItems[i];
@@ -644,7 +725,7 @@ function renderItemTrays(){
     btn.className="p-slot"+(id?" filled":"");
     if(id){
       const def=ITEM_DEFS[id];
-      btn.innerHTML=`<span>${def.icon}</span><strong>${def.name}</strong><small>${def.short}</small>`;
+      btn.innerHTML=`<span class="ico">${def.icon}</span><span class="txt"><strong>${def.name}</strong><small>${def.short}</small></span>`;
       let unusable=!canAct;
       if(id==="salt"&&state.peeked!==null)unusable=true;
       if(id==="coin"&&state.doubleDmg)unusable=true;
@@ -654,16 +735,16 @@ function renderItemTrays(){
       btn.onclick=()=>usePlayerItem(i);
     }else{
       btn.disabled=true;
-      btn.innerHTML=`<small style="opacity:.35">空き枠</small>`;
+      btn.innerHTML=`<small style="opacity:.32">空き枠</small>`;
     }
     pTray.appendChild(btn);
   }
 
   const badges=[];
-  if(state.doubleDmg)badges.push("💰ダメ2倍中");
-  if(state.enemySkip)badges.push("📿悪霊拘束中");
-  if(state.playerSkip)badges.push("📿自分が拘束中");
-  if(state.peeked)badges.push(state.peeked==="safe"?"🧂次:福串":"🧂次:呪い串");
+  if(state.doubleDmg)badges.push("💰2倍中");
+  if(state.enemySkip)badges.push("📿相手拘束");
+  if(state.playerSkip)badges.push("📿自分拘束");
+  if(state.peeked)badges.push(state.peeked==="safe"?"🧂次:福":"🧂次:呪");
   $("statusBadge").textContent=badges.join(" / ");
 }
 
@@ -679,18 +760,19 @@ function updateUI(){
   $("meterFill").classList.toggle("danger",risk>=.5);
   renderTicks(Math.max(total,1));
 
+  $("recordChip").textContent=`${state.wins}勝 ${state.losses}敗`;
   $("playerHp").textContent="🛡️".repeat(Math.max(0,state.playerHp))+"✖️".repeat(Math.max(0,state.maxHp-state.playerHp));
-  $("enemyHp").textContent="👹".repeat(Math.max(0,state.enemyHp))+"💀".repeat(Math.max(0,state.maxHp-state.enemyHp));
+  $("enemyHp").textContent="🔮".repeat(Math.max(0,state.enemyHp))+"✖️".repeat(Math.max(0,state.maxHp-state.enemyHp));
 
   const chip=$("turnChip");
   chip.classList.toggle("enemy",state.turn==="enemy");
   chip.classList.toggle("boost",state.doubleDmg);
   if(state.ended){
-    chip.textContent=state.won?"決着！ 悪霊撃破・大吉奪還":"決着！ 呪いに敗北……";
+    chip.textContent=state.won?"決着！ 占い師撃破・大吉奪還":"決着！ 運命に敗北……";
   }else if(state.turn==="player"){
-    chip.textContent=state.doubleDmg?"【倍掛け発動・2ダメージ！】 あなたの番":"あなたの番 — アイテムを使うか、引くか";
+    chip.textContent=state.doubleDmg?"【倍掛け発動・2ダメージ！】 あなたの番":"あなたの番 — 神器を使うか、引くか";
   }else{
-    chip.textContent=state.doubleDmg?"【悪霊が呪詛を倍掛け！】 悪霊の番":"悪霊の番 — 手元の神器を狙っている……";
+    chip.textContent=state.doubleDmg?"【占い師が倍掛け発動！】 占い師の番":"占い師の番 — 静かに筒を見つめている……";
   }
 
   const canAct=state.started&&!state.ended&&!state.busy&&state.turn==="player"&&state.deck.length>0;
@@ -700,26 +782,25 @@ function updateUI(){
   $("enemyBtn").classList.toggle("boosted",canAct&&state.doubleDmg);
   const dmg=state.doubleDmg?2:1;
   $("selfSub").textContent=state.doubleDmg?"福なら連撃 / 呪いは2ダメ!":"福なら連続行動！";
-  $("enemySub").textContent=`呪いなら悪霊に${dmg}ダメージ！`;
+  $("enemySub").textContent=`呪いなら占い師に${dmg}ダメージ！`;
 
   renderItemTrays();
 }
 
 /* ================================
-   弾込めチラ見せ → アイテムガチャガチャ演出
+   弾込めチラ見せ → 神器ガチャ（2〜4個）
    ================================ */
 function startRoundSequence(isFirst=false){
   state.busy=true;
   state.round++;
   state.peeked=null;state.enemyPeeked=null;state.doubleDmg=false;
 
-  const presets=[[3,2],[3,3],[2,3],[4,2],[3,4],[2,2]];
+  const presets=[[3,3],[4,3],[3,4],[4,2],[2,4],[3,2]];
   const [s,c]=isFirst?[3,3]:pick(presets);
   state.safe=s;state.curse=c;
   state.deck=makeDeck(s,c);
   updateUI();
 
-  /* Step 1: 今回の中身を並べて2秒公開（直感理解） */
   const ov=$("gachaOverlay");
   $("gachaTitle").textContent=`第${state.round}装填 — 筒の中身を公開`;
   $("gachaSub").textContent=`福串 ${s}本 と 呪い串 ${c}本 をシャッフル投入！`;
@@ -727,20 +808,21 @@ function startRoundSequence(isFirst=false){
   const prev=$("shellPreview");prev.innerHTML="";
   for(let i=0;i<s;i++){
     const b=document.createElement("div");b.className="stick-badge safe";b.textContent="福串";
-    b.style.animationDelay=(i*70)+"ms";prev.appendChild(b);
+    b.style.animationDelay=(i*65)+"ms";prev.appendChild(b);
   }
   for(let i=0;i<c;i++){
     const b=document.createElement("div");b.className="stick-badge curse";b.textContent="呪い串";
-    b.style.animationDelay=((s+i)*70)+"ms";prev.appendChild(b);
+    b.style.animationDelay=((s+i)*65)+"ms";prev.appendChild(b);
   }
   ov.classList.add("show");
   soundPull();
 
-  /* Step 2: ランダム神器ガチャ（自分2個・悪霊2個） */
   later(()=>{
     if(state.ended)return;
-    const pCount=Math.min(2,MAX_SLOTS-state.playerItems.length);
-    const eCount=Math.min(2,MAX_SLOTS-state.enemyItems.length);
+    /* 最低2個〜最大4個の同数抽選（空き枠に収まるようクランプ） */
+    const baseDraw=2+Math.floor(Math.random()*3); // 2, 3, or 4
+    const pCount=Math.min(baseDraw,MAX_SLOTS-state.playerItems.length);
+    const eCount=Math.min(baseDraw,MAX_SLOTS-state.enemyItems.length);
 
     if(pCount===0&&eCount===0){
       ov.classList.remove("show");
@@ -748,22 +830,24 @@ function startRoundSequence(isFirst=false){
       return;
     }
 
-    $("gachaTitle").textContent="🎲 神器ガチャ抽選！";
-    $("gachaSub").textContent="あなたと悪霊にランダムでアイテム支給！";
+    $("gachaTitle").textContent=`🎲 神器ガチャ（今回 ${baseDraw}個支給！）`;
+    $("gachaSub").textContent="偏り補正つき：情報・操作神器を最低1個保証！";
     prev.innerHTML="";
     $("gachaReels").style.display="grid";
+    $("pReelTitle").textContent=`あなたの神器（+${pCount}個）`;
+    $("eReelTitle").textContent=`占い師の神器（+${eCount}個）`;
 
-    const pNew=Array.from({length:pCount},()=>pick(ITEM_POOL));
-    const eNew=Array.from({length:eCount},()=>pick(ITEM_POOL));
+    const pNew=drawSmartItems(pCount,state.playerItems,state.playerHp,state.maxHp);
+    const eNew=drawSmartItems(eCount,state.enemyItems,state.enemyHp,state.maxHp);
 
     const pReel=$("playerReel"),eReel=$("enemyReel");
     const renderReel=(el,arr)=>{
       el.innerHTML="";
-      if(arr.length===0){el.innerHTML='<small style="color:#998b74">満タン</small>';return;}
+      if(arr.length===0){el.innerHTML='<small style="color:#998b74">所持上限（6/6）</small>';return;}
       arr.forEach(id=>{
         const def=ITEM_DEFS[id];
         const card=document.createElement("div");card.className="reel-card";
-        card.innerHTML=`<span>${def.icon}</span><small>${def.name.slice(0,4)}</small>`;
+        card.innerHTML=`<span>${def.icon}</span><small>${def.name}</small>`;
         el.appendChild(card);
       });
     };
@@ -771,9 +855,9 @@ function startRoundSequence(isFirst=false){
     let spins=0;
     const spinTimer=setInterval(()=>{
       spins++;soundTick();
-      renderReel(pReel,Array.from({length:pCount},()=>pick(ITEM_POOL)));
-      renderReel(eReel,Array.from({length:eCount},()=>pick(ITEM_POOL)));
-      if(spins>=10){
+      renderReel(pReel,Array.from({length:pCount},()=>pick(ALL_POOL)));
+      renderReel(eReel,Array.from({length:eCount},()=>pick(ALL_POOL)));
+      if(spins>=9){
         clearInterval(spinTimer);
         renderReel(pReel,pNew);
         renderReel(eReel,eNew);
@@ -784,24 +868,24 @@ function startRoundSequence(isFirst=false){
         later(()=>{
           ov.classList.remove("show");
           finishRoundStart();
-        },1150);
+        },1250);
       }
     },85);
-  },1500);
+  },1450);
 }
 
 function finishRoundStart(){
   if(state.ended)return;
   state.busy=false;
   $("omenLine").textContent=state.turn==="player"
-    ?"あなたの番！ 手元の神器を使うか、筒を引け！"
-    :"悪霊がニヤリと笑って手元の神器を見ている……";
+    ?"占い師「さあ、手元の神器をどう使う？ お前の番だ」"
+    :"占い師「なるほど……面白い神器が揃ったな」";
   updateUI();
   if(state.turn==="enemy")scheduleEnemy();
 }
 
 /* ================================
-   アイテム使用（プレイヤー）
+   アイテム使用（プレイヤー・全6種）
    ================================ */
 function usePlayerItem(idx){
   if(!state.started||state.ended||state.busy||state.turn!=="player")return;
@@ -815,24 +899,25 @@ function usePlayerItem(idx){
   if(id==="beads"&&state.enemySkip)return;
 
   state.playerItems.splice(idx,1);
-  soundItem();
 
   if(id==="salt"){
+    soundItem();
     state.peeked=state.deck[state.deck.length-1];
     if(state.peeked==="safe"){
-      $("omenLine").textContent="🧂透視：次は【福串】！ 「自分で引く」で連続行動！";
-      showSlip("透視：福串","自分で引けば連続行動！",false,950);
+      $("omenLine").textContent="🧂透視：次は【福串】！ 自分で引くか、八咫鏡で呪いに反転できる！";
+      showSlip("透視：福串","自分で引けば連続行動！（鏡で反転も可）",false,1000);
     }else{
-      $("omenLine").textContent="🧂透視：次は【呪い串】！ 悪霊に押し付ける大チャンス！";
-      showSlip("透視：呪い串","悪霊に引かせてダメージを与えろ！",true,950);
+      $("omenLine").textContent="🧂透視：次は【呪い串】！ 占い師に引かせる大チャンス！";
+      showSlip("透視：呪い串","占い師に押し付けろ！",true,1000);
     }
   }else if(id==="seal"){
+    soundItem();
     const d=state.deck.pop();
     state.peeked=null;state.enemyPeeked=null;
     state.anim={type:"seal",t:0,stickType:d};
     if(d==="safe"){
       state.safe=Math.max(0,state.safe-1);
-      $("omenLine").textContent="⛩️封札で破棄 → 中身は【福串】だった！";
+      $("omenLine").textContent="⛩️封札で破棄 → 中身は【福串】だった！（呪い率UP）";
       showSlip("福・破棄","福串を1本抜き取った",false,900);
     }else{
       state.curse=Math.max(0,state.curse-1);
@@ -844,39 +929,55 @@ function usePlayerItem(idx){
       later(()=>startRoundSequence(false),900);
       return;
     }
+  }else if(id==="mirror"){
+    soundMirror();
+    state.lastFatal.mirrorUsed++;
+    const topIdx=state.deck.length-1;
+    const oldVal=state.deck[topIdx];
+    const newVal=oldVal==="safe"?"curse":"safe";
+    state.deck[topIdx]=newVal;
+    if(oldVal==="safe"){state.safe=Math.max(0,state.safe-1);state.curse++;}
+    else{state.curse=Math.max(0,state.curse-1);state.safe++;}
+    if(state.peeked)state.peeked=newVal;
+    if(state.enemyPeeked)state.enemyPeeked=newVal;
+    flash("rgba(180,235,255,.45)");
+    $("omenLine").textContent="🪞八咫鏡が光った！ 次の1本の『福』と『呪』が反転した！";
+    showSlip("八咫鏡・反転","次の1本の運命が裏返った！",false,1000);
   }else if(id==="coin"){
+    soundItem();
     state.doubleDmg=true;
     $("omenLine").textContent="💰倍掛け発動！ この手番の呪いダメージが【2倍】！";
-    showSlip("倍掛け発動","呪いダメージ2倍！",false,850);
+    showSlip("倍掛け発動","呪いダメージ2倍！",false,900);
   }else if(id==="sake"){
     state.playerHp=Math.min(state.maxHp,state.playerHp+1);
     soundHeal();flash("rgba(110,235,165,.35)");
     $("omenLine").textContent="🍵御神酒を飲み干した！ お守りHPが1回復！";
     showSlip("HP回復","お守りが1つ蘇った！",false,900);
   }else if(id==="beads"){
+    soundItem();
     state.enemySkip=true;
-    $("omenLine").textContent="📿数珠で悪霊を縛った！ 悪霊は次のターン1回休み！";
-    showSlip("数珠縛り","悪霊の次ターンをスキップ！",false,950);
+    $("omenLine").textContent="📿数珠で占い師を縛った！ 占い師は次のターン1回休み！";
+    showSlip("数珠縛り","占い師の次ターンをスキップ！",false,950);
   }
   updateUI();
 }
 
 /* ================================
-   引き抜き解決＆ターン遷移（スキップ対応）
+   引き抜き解決＆ターン遷移
    ================================ */
 function advanceTurn(nextTurn){
   if(nextTurn==="enemy"&&state.enemySkip){
     state.enemySkip=false;
     state.turn="player";
-    $("omenLine").textContent="📿数珠の効果！ 悪霊は動けず、もう一度あなたの番！";
-    showSlip("悪霊スキップ","もう一度あなたのターン！",false,900);
+    $("omenLine").textContent="📿数珠の効果！ 占い師は動けず、もう一度あなたの番！";
+    showSlip("相手スキップ","もう一度あなたのターン！",false,900);
     return;
   }
   if(nextTurn==="player"&&state.playerSkip){
     state.playerSkip=false;
     state.turn="enemy";
-    $("omenLine").textContent="📿悪霊の数珠で動けない……再び悪霊の番！";
-    showSlip("行動不能","悪霊にもう1回ターンが渡った…",true,900);
+    $("omenLine").textContent="📿占い師の数珠で動けない……再び占い師の番！";
+    showSlip("行動不能","占い師にもう1回ターンが渡った…",true,900);
     return;
   }
   state.turn=nextTurn;
@@ -885,6 +986,7 @@ function advanceTurn(nextTurn){
 function resolvePull(actor,target){
   if(state.ended||state.deck.length===0)return;
   state.busy=true;state.turns++;
+  const riskAtPull=getRisk();
   state.peeked=null;state.enemyPeeked=null;
   const stick=state.deck.pop();
   const dmg=state.doubleDmg?2:1;
@@ -899,16 +1001,16 @@ function resolvePull(actor,target){
     state.safe=Math.max(0,state.safe-1);
     soundSafe();flash("rgba(240,210,110,.36)");
     if(target==="player"){
-      showSlip("福串",actor==="player"?"あなたの連続行動！":"悪霊の読み外れ！",false,900);
+      showSlip("福串",actor==="player"?"あなたの連続行動！":"占い師の読み外れ！",false,900);
       $("omenLine").textContent=actor==="player"
-        ?"福串！ もう1回あなたのターンだ！"
-        :"悪霊があなたに引かせたが福串！ あなたの番へ！";
+        ?"占い師「ほぉ……福を引いたか。続けて引け」"
+        :"占い師「むっ……福か。運の良い奴だ」";
       nextTurn="player";
     }else{
-      showSlip("福串",actor==="enemy"?"悪霊の連続行動……！":"惜しい！ 福串だった",false,900);
+      showSlip("福串",actor==="enemy"?"占い師の連続行動……！":"惜しい！ 福串だった",false,900);
       $("omenLine").textContent=actor==="enemy"
-        ?"悪霊「フフフ……福か。もう一度俺の番だな」"
-        :"悪霊に引かせたが福串だった……！";
+        ?"占い師「見えているのだよ。もう一度私の番だ」"
+        :"占い師「残念だったな。それは福串だ」";
       nextTurn="enemy";
     }
   }else{
@@ -919,16 +1021,25 @@ function resolvePull(actor,target){
       state.enemyHurt=1;
       if(boosted)state.comboKills++;
       flash("rgba(240,185,60,.62)");
-      showSlip(boosted?"倍呪命中！":"呪い命中！",`悪霊に ${dmg} ダメージ！`,false,1000);
+      showSlip(boosted?"倍呪命中！":"呪い命中！",`占い師に ${dmg} ダメージ！`,false,1000);
       $("omenLine").textContent=boosted
-        ?`【倍掛け炸裂！】悪霊「グァァッ！ ${dmg}ダメージだと…！？」`
-        :`悪霊に呪い串が直撃！ 悪霊のHP残り ${state.enemyHp}！`;
+        ?`【倍掛け炸裂！】占い師「ぐっ……！ 一撃で${dmg}とは見事だ…！」`
+        :`占い師「くっ……呪いを押し付けられたか（残HP ${state.enemyHp}）」`;
     }else{
       state.playerHp=Math.max(0,state.playerHp-dmg);
       state.playerHurt=1;
+      if(actor==="player")state.lastFatal.selfMissCount++;
+      /* 致命打ログを記録（敗因分析用） */
+      state.lastFatal.actor=actor;
+      state.lastFatal.target=target;
+      state.lastFatal.risk=riskAtPull;
+      state.lastFatal.boosted=boosted;
+      state.lastFatal.wasBound=state.playerSkip;
       flash("rgba(200,25,40,.65)");
       showSlip(boosted?"痛恨2ダメ":"大凶・被弾","お守りが砕けた……！",true,1050);
-      $("omenLine").textContent=`呪い串が直撃……！ あなたのHP残り ${state.playerHp}`;
+      $("omenLine").textContent=actor==="player"
+        ?`占い師「フフ……欲を出して自分で呪いを引いたな（残HP ${state.playerHp}）」`
+        :`占い師「逃れられんよ。お前の負けが近づいたな（残HP ${state.playerHp}）」`;
     }
   }
 
@@ -946,23 +1057,23 @@ function resolvePull(actor,target){
     state.busy=false;
     updateUI();
     if(state.turn==="enemy")scheduleEnemy();
-  },850);
+  },860);
 }
 
 /* ================================
-   悪霊AI（テーブル上の自分のアイテムを思考して使う）
+   占い師AI（全6種の神器を使いこなす）
    ================================ */
 function scheduleEnemy(){
   if(state.ended||state.turn!=="enemy")return;
   state.busy=true;updateUI();
-  later(enemyStep,800);
+  later(enemyStep,780);
 }
 
 function enemyUseItem(idx){
   const id=state.enemyItems[idx];
   state.activeEnemySlot=idx;
   updateUI();
-  soundItem();
+  if(id==="mirror")soundMirror();else soundItem();
 
   later(()=>{
     if(state.ended)return;
@@ -971,25 +1082,37 @@ function enemyUseItem(idx){
 
     if(id==="sake"){
       state.enemyHp=Math.min(state.maxHp,state.enemyHp+1);
-      soundHeal();flash("rgba(190,70,220,.3)");
-      $("omenLine").textContent="👹悪霊が🍵御神酒を使用！ 悪霊のHPが1回復した！";
-      showSlip("悪霊：御神酒","悪霊のHPが1回復！",true,900);
+      soundHeal();flash("rgba(210,165,95,.3)");
+      $("omenLine").textContent="🔮占い師が🍵御神酒を飲んだ！ 占い師のHPが1回復！";
+      showSlip("占い師：御神酒","占い師のHPが1回復！",true,900);
     }else if(id==="beads"){
       state.playerSkip=true;
-      $("omenLine").textContent="👹悪霊が📿数珠縛りを使用！ あなたは次のターン1回休み！";
-      showSlip("悪霊：数珠縛り","次のターン動けない！",true,950);
+      $("omenLine").textContent="🔮占い師が📿数珠縛りを使用！ あなたは次のターン1回休み！";
+      showSlip("占い師：数珠縛り","次のターン動けない！",true,950);
     }else if(id==="salt"){
       state.enemyPeeked=state.deck[state.deck.length-1];
-      $("omenLine").textContent="👹悪霊が🧂透視の塩を使った……中身を知られた！";
-      showSlip("悪霊：透視","悪霊が次の中身を覗いた…",true,900);
+      $("omenLine").textContent="🔮占い師が🧂透視の塩を使った……次の中身を見透かされた！";
+      showSlip("占い師：透視","次の中身を見抜かれた…",true,900);
+    }else if(id==="mirror"){
+      const topIdx=state.deck.length-1;
+      const oldVal=state.deck[topIdx];
+      const newVal=oldVal==="safe"?"curse":"safe";
+      state.deck[topIdx]=newVal;
+      if(oldVal==="safe"){state.safe=Math.max(0,state.safe-1);state.curse++;}
+      else{state.curse=Math.max(0,state.curse-1);state.safe++;}
+      if(state.enemyPeeked)state.enemyPeeked=newVal;
+      if(state.peeked)state.peeked=newVal;
+      flash("rgba(180,235,255,.4)");
+      $("omenLine").textContent="🔮占い師が🪞八咫鏡を使用！ 次の1本の福と呪が反転した！";
+      showSlip("占い師：八咫鏡","次の1本が反転した！",true,950);
     }else if(id==="seal"){
       const d=state.deck.pop();
       state.enemyPeeked=null;state.peeked=null;
       state.anim={type:"seal",t:0,stickType:d};
       if(d==="safe")state.safe=Math.max(0,state.safe-1);
       else state.curse=Math.max(0,state.curse-1);
-      $("omenLine").textContent=`👹悪霊が⛩️封札で【${d==="safe"?"福串":"呪い串"}】を破棄した！`;
-      showSlip("悪霊：封札",`${d==="safe"?"福串":"呪い串"}を破棄！`,true,900);
+      $("omenLine").textContent=`🔮占い師が⛩️封札で【${d==="safe"?"福串":"呪い串"}】を破棄！`;
+      showSlip("占い師：封札",`${d==="safe"?"福串":"呪い串"}を破棄！`,true,900);
       updateUI();
       if(state.deck.length===0){
         later(()=>startRoundSequence(false),950);
@@ -997,262 +1120,181 @@ function enemyUseItem(idx){
       }
     }else if(id==="coin"){
       state.doubleDmg=true;
-      $("omenLine").textContent="👹悪霊が💰倍掛け賽銭を発動！ 次は2ダメージだ！";
-      showSlip("悪霊：倍掛け","呪いダメージ2倍！",true,900);
+      $("omenLine").textContent="🔮占い師が💰倍掛け賽銭を発動！ 次は2ダメージだ！";
+      showSlip("占い師：倍掛け","呪いダメージ2倍！",true,900);
     }
     updateUI();
-    later(enemyStep,950);
-  },500);
+    later(enemyStep,920);
+  },480);
 }
 
 function enemyStep(){
   if(state.ended||state.turn!=="enemy"||!state.deck.length)return;
   const risk=getRisk();
-  const findItem=k=>state.enemyItems.indexOf(k);
+  const find=k=>state.enemyItems.indexOf(k);
 
-  /* 1. HPが減っていて御神酒があるなら回復 */
-  if(state.enemyHp<state.maxHp&&findItem("sake")!==-1){enemyUseItem(findItem("sake"));return;}
-  /* 2. 数珠があってまだ相手を縛っていないなら縛る */
-  if(!state.playerSkip&&findItem("beads")!==-1&&Math.random()<.75){enemyUseItem(findItem("beads"));return;}
-  /* 3. 中身がわからず透視の塩があるなら使う */
-  if(state.enemyPeeked===null&&state.safe>0&&state.curse>0&&findItem("salt")!==-1){enemyUseItem(findItem("salt"));return;}
-  /* 4. 呪い確定（または高確率）で倍掛けがあるなら使う */
-  if(!state.doubleDmg&&(state.enemyPeeked==="curse"||risk>=.65)&&findItem("coin")!==-1){enemyUseItem(findItem("coin"));return;}
-  /* 5. 確率50%で迷う時に封札があれば使うことがある */
-  if(state.enemyPeeked===null&&state.deck.length>=2&&risk>=.4&&risk<=.6&&findItem("seal")!==-1&&Math.random()<.5){enemyUseItem(findItem("seal"));return;}
+  if(state.enemyHp<state.maxHp&&find("sake")!==-1){enemyUseItem(find("sake"));return;}
+  if(!state.playerSkip&&find("beads")!==-1&&Math.random()<.72){enemyUseItem(find("beads"));return;}
+  if(state.enemyPeeked===null&&state.safe>0&&state.curse>0&&find("salt")!==-1){enemyUseItem(find("salt"));return;}
+  /* 透視で福とわかっていて鏡があるなら呪いに反転させて攻撃するコンボ！ */
+  if(state.enemyPeeked==="safe"&&find("mirror")!==-1&&(find("coin")!==-1||state.playerHp<=2)){enemyUseItem(find("mirror"));return;}
+  /* 残り全部福のとき鏡で呪いに変えて押し付ける */
+  if(state.curse===0&&state.safe>0&&find("mirror")!==-1){enemyUseItem(find("mirror"));return;}
+  if(!state.doubleDmg&&(state.enemyPeeked==="curse"||risk>=.65)&&find("coin")!==-1){enemyUseItem(find("coin"));return;}
+  if(state.enemyPeeked===null&&state.deck.length>=2&&risk>=.4&&risk<=.6&&find("seal")!==-1&&Math.random()<.5){enemyUseItem(find("seal"));return;}
 
-  /* ターゲット決定 */
   let target;
   if(state.enemyPeeked==="curse")target="player";
   else if(state.enemyPeeked==="safe")target="enemy";
   else if(state.curse===0)target="enemy";
   else if(state.safe===0)target="player";
   else if(risk>=.5)target="player";
-  else target=Math.random()<.7?"enemy":"player";
+  else target=Math.random()<.68?"enemy":"player";
 
   $("omenLine").textContent=target==="player"
-    ?"悪霊「ほら、お前が引け！」（あなたへ筒を突き出した）"
-    :"悪霊「フン……まずは俺が引こう」（自分で引く）";
+    ?"占い師「ほら、お前の番だ。引いてみろ」（筒を差し出した）"
+    :"占い師「ふむ……まずは私が引くとしよう」（自分で引く）";
   later(()=>resolvePull("enemy",target),650);
 }
 
 /* ================================
-   一人称カウンター＋立体テーブル描画
+   リアル背景＋立体六角筒＆光の演出描画
    ================================ */
+function drawBgCover(){
+  if(bgLoaded&&bgImg.naturalWidth>0){
+    const iw=bgImg.naturalWidth,ih=bgImg.naturalHeight;
+    const scale=Math.max(W/iw,H/ih);
+    const dw=iw*scale,dh=ih*scale;
+    const dx=(W-dw)/2,dy=(H-dh)/2;
+    ctx.drawImage(bgImg,dx,dy,dw,dh);
+    /* 上下のHUD視認性確保＋雰囲気の微調整オーバーレイ */
+    const shade=ctx.createLinearGradient(0,0,0,H);
+    shade.addColorStop(0,"rgba(6,4,3,.52)");
+    shade.addColorStop(.32,"rgba(6,4,3,.08)");
+    shade.addColorStop(.68,"rgba(6,4,3,.12)");
+    shade.addColorStop(1,"rgba(6,4,3,.65)");
+    ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+  }else{
+    /* bg_shrine.jpg 未配置時のフォールバック神社背景 */
+    const bg=ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,"#070505");bg.addColorStop(.45,"#1a1410");bg.addColorStop(1,"#0e0a07");
+    ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    const wood=ctx.createLinearGradient(0,H*.46,0,H);
+    wood.addColorStop(0,"#7e5939");wood.addColorStop(.5,"#b68456");wood.addColorStop(1,"#7a5332");
+    ctx.fillStyle=wood;
+    ctx.beginPath();ctx.moveTo(W*.25,H*.46);ctx.lineTo(W*.75,H*.46);ctx.lineTo(W*1.1,H);ctx.lineTo(-W*.1,H);ctx.closePath();ctx.fill();
+  }
+}
+
 function drawScene(now){
   const risk=getRisk();
   if(state.anim.type){state.anim.t+=.045;if(state.anim.t>=1)state.anim.type=null;}
   state.enemyHurt=Math.max(0,state.enemyHurt-.04);
   state.playerHurt=Math.max(0,state.playerHurt-.04);
 
-  /* 背景 */
-  const bg=ctx.createLinearGradient(0,0,0,H);
-  bg.addColorStop(0,"#060505");bg.addColorStop(.38,"#15110e");bg.addColorStop(.54,"#1f1711");bg.addColorStop(1,"#0c0906");
-  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  drawBgCover();
 
-  /* 天井の一筋ライト */
-  const lg=ctx.createRadialGradient(W/2,H*.07,4,W/2,H*.18,W*.56);
-  lg.addColorStop(0,state.doubleDmg?"rgba(255,218,110,.4)":"rgba(255,244,218,.26)");
-  lg.addColorStop(1,"rgba(0,0,0,0)");
-  ctx.fillStyle=lg;ctx.fillRect(0,0,W,H*.54);
-  ctx.fillStyle=state.doubleDmg?"#ffea9f":"#fff9eb";
-  ctx.shadowColor=state.doubleDmg?"#ffbe3b":"#fff6dc";ctx.shadowBlur=18;
-  ctx.fillRect(W/2-3.5,0,7,H*.15);
-  ctx.shadowBlur=0;
+  /* 蝋燭のゆらぎ光（右端の雰囲気を生き生きさせる） */
+  const flk=.16+Math.sin(now/110)*.05+Math.sin(now/67)*.03;
+  const candleGlow=ctx.createRadialGradient(W*.92,H*.50,8,W*.92,H*.50,W*.45);
+  candleGlow.addColorStop(0,`rgba(255,195,95,${flk})`);
+  candleGlow.addColorStop(1,"rgba(255,140,30,0)");
+  ctx.fillStyle=candleGlow;ctx.fillRect(0,0,W,H);
 
-  /* 和風格子壁 */
-  const wt=H*.17,wb=H*.49;
-  ctx.fillStyle="#191511";ctx.fillRect(W*.1,wt,W*.8,wb-wt);
-  ctx.strokeStyle="rgba(168,142,98,.15)";ctx.lineWidth=1.2;
-  for(let x=W*.12;x<=W*.88;x+=W*.076){ctx.beginPath();ctx.moveTo(x,wt);ctx.lineTo(x,wb);ctx.stroke();}
-  for(let y=wt+18;y<wb;y+=24){ctx.beginPath();ctx.moveTo(W*.1,y);ctx.lineTo(W*.9,y);ctx.stroke();}
-
-  /* 左右の暗い壁 */
-  ctx.fillStyle="#0b0907";
-  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W*.12,wt);ctx.lineTo(W*.12,wb+20);ctx.lineTo(0,H*.75);ctx.closePath();ctx.fill();
-  ctx.beginPath();ctx.moveTo(W,0);ctx.lineTo(W*.88,wt);ctx.lineTo(W*.88,wb+20);ctx.lineTo(W,H*.75);ctx.closePath();ctx.fill();
-
-  /* 悪霊 */
-  drawAkuryo(now,risk);
-
-  /* 奥から広がる木目カウンター */
-  const tblTopY=H*.465,tblBotY=H;
-  const topW=W*.38,botW=W*1.16;
-  const tl=W/2-topW/2,tr=W/2+topW/2,bl=W/2-botW/2,br=W/2+botW/2;
-
-  ctx.save();
-  ctx.beginPath();ctx.moveTo(tl,tblTopY);ctx.lineTo(tr,tblTopY);ctx.lineTo(br,tblBotY);ctx.lineTo(bl,tblBotY);ctx.closePath();
-  const wood=ctx.createLinearGradient(0,tblTopY,0,tblBotY);
-  wood.addColorStop(0,"#6d4c30");wood.addColorStop(.32,"#ad7d4f");wood.addColorStop(.74,"#bf8e5e");wood.addColorStop(1,"#7f5634");
-  ctx.fillStyle=wood;ctx.fill();
-  ctx.clip();
-
-  /* 木目ノイズ質感オーバーレイ */
-  if(woodPatternCanvas){
-    const pat=ctx.createPattern(woodPatternCanvas,"repeat");
-    ctx.fillStyle=pat;ctx.fillRect(bl,tblTopY,botW,tblBotY-tblTopY);
+  /* 占い師ダメージ／ターンの光演出（写真上の顔〜上半身付近に重ねる） */
+  if(state.enemyHurt>0){
+    const eg=ctx.createRadialGradient(W/2,H*.34,10,W/2,H*.34,W*.38);
+    eg.addColorStop(0,`rgba(255,215,90,${state.enemyHurt*.7})`);
+    eg.addColorStop(1,"rgba(255,60,40,0)");
+    ctx.fillStyle=eg;ctx.fillRect(0,0,W,H*.6);
   }
-  ctx.strokeStyle="rgba(55,28,10,.18)";ctx.lineWidth=1.2;
-  for(let i=-5;i<=5;i++){
-    const f=i/5;ctx.beginPath();ctx.moveTo(W/2+f*(topW/2),tblTopY);ctx.lineTo(W/2+f*(botW/2),tblBotY);ctx.stroke();
-  }
-  /* 光沢反射 */
-  const spec=ctx.createLinearGradient(W/2,tblTopY,W/2,H*.78);
-  spec.addColorStop(0,state.doubleDmg?"rgba(255,224,130,.52)":"rgba(255,244,220,.34)");
-  spec.addColorStop(1,"rgba(255,244,220,0)");
-  ctx.fillStyle=spec;
-  ctx.beginPath();ctx.moveTo(W/2-18,tblTopY);ctx.lineTo(W/2+18,tblTopY);ctx.lineTo(W/2+58,H*.78);ctx.lineTo(W/2-58,H*.78);ctx.closePath();ctx.fill();
-  ctx.restore();
-
-  drawTableProps(now,tl,tr,tblTopY);
-
-  if(state.hoverZone==="enemy"||state.turn==="enemy"||state.doubleDmg){
+  if(state.enemySkip){
     ctx.save();
-    ctx.strokeStyle=state.doubleDmg?"rgba(255,215,90,.65)":"rgba(255,105,105,.45)";
-    ctx.lineWidth=2;ctx.setLineDash([6,6]);
-    ctx.beginPath();ctx.moveTo(W/2,H*.61);ctx.lineTo(W/2,H*.39);ctx.stroke();
+    ctx.strokeStyle="rgba(255,220,120,.8)";ctx.lineWidth=3;ctx.setLineDash([5,5]);
+    ctx.beginPath();ctx.ellipse(W/2,H*.36,78,24,.06,0,Math.PI*2);ctx.stroke();
     ctx.restore();
   }
 
+  /* 狙い線 */
+  if((state.hoverZone==="enemy"&&state.turn==="player"&&!state.busy)||state.doubleDmg){
+    ctx.save();
+    ctx.strokeStyle=state.doubleDmg?"rgba(255,215,90,.75)":"rgba(255,110,110,.55)";
+    ctx.lineWidth=2.2;ctx.setLineDash([6,6]);
+    ctx.beginPath();ctx.moveTo(W/2,H*.58);ctx.lineTo(W/2,H*.36);ctx.stroke();
+    ctx.restore();
+  }
+
+  /* 檜テーブル中央に置かれたリアル調の六角おみくじ筒 */
   drawHexTube(now,risk);
   drawActiveAnim();
 
-  /* 緊張ビネット */
+  /* 緊張＆被弾ビネット */
   if(risk>=.5||state.turn==="enemy"||state.playerHurt>0){
-    const alpha=Math.min(.62,(risk>=.5?.24:0)+(state.turn==="enemy"?.15:0)+state.playerHurt*.45);
+    const alpha=Math.min(.65,(risk>=.5?.24:0)+(state.turn==="enemy"?.16:0)+state.playerHurt*.48);
     const vig=ctx.createRadialGradient(W/2,H*.48,W*.22,W/2,H*.48,H*.62);
     vig.addColorStop(0,"rgba(0,0,0,0)");
-    vig.addColorStop(1,state.playerHurt>0?`rgba(155,15,25,${alpha})`:`rgba(52,12,68,${alpha})`);
+    vig.addColorStop(1,state.playerHurt>0?`rgba(165,12,22,${alpha})`:`rgba(42,10,55,${alpha})`);
     ctx.fillStyle=vig;ctx.fillRect(0,0,W,H);
   }
   requestAnimationFrame(drawScene);
 }
 
-function drawAkuryo(now,risk){
-  const cx=W/2,baseY=H*.465;
-  const breath=Math.sin(now/650)*2.2;
-  const hurtX=state.enemyHurt>0?Math.sin(now/24)*10*state.enemyHurt:0;
-  const lean=state.turn==="enemy"?1.05:1;
-  ctx.save();ctx.translate(cx+hurtX,baseY+breath);ctx.scale(lean,lean);
-
-  const aura=ctx.createRadialGradient(0,-92,12,0,-92,110);
-  aura.addColorStop(0,state.turn==="enemy"?"rgba(175,35,98,.45)":"rgba(90,30,115,.22)");
-  aura.addColorStop(1,"rgba(0,0,0,0)");
-  ctx.fillStyle=aura;ctx.beginPath();ctx.arc(0,-92,110,0,Math.PI*2);ctx.fill();
-
-  const robe=ctx.createLinearGradient(0,-118,0,6);
-  robe.addColorStop(0,"#d6cebe");robe.addColorStop(.72,"#998f80");robe.addColorStop(1,"#443b32");
-  ctx.fillStyle=robe;
-  ctx.beginPath();
-  ctx.moveTo(-21,-112);ctx.lineTo(21,-112);
-  ctx.quadraticCurveTo(62,-100,72,-20);ctx.lineTo(78,6);ctx.lineTo(-78,6);ctx.lineTo(-72,-20);
-  ctx.quadraticCurveTo(-62,-100,-21,-112);ctx.closePath();ctx.fill();
-
-  ctx.fillStyle="#23142a";
-  ctx.beginPath();ctx.moveTo(-19,-112);ctx.lineTo(0,-70);ctx.lineTo(19,-112);ctx.closePath();ctx.fill();
-  ctx.strokeStyle="#8b3b4e";ctx.lineWidth=2.4;ctx.stroke();
-  ctx.fillStyle="#1b131f";ctx.fillRect(-44,-28,88,34);
-
-  /* 数珠で縛られているときの光輪エフェクト */
-  if(state.enemySkip){
-    ctx.strokeStyle="#ffdc7a";ctx.lineWidth=3;ctx.setLineDash([4,5]);
-    ctx.beginPath();ctx.ellipse(0,-48,66,18,.08,0,Math.PI*2);ctx.stroke();
-    ctx.setLineDash([]);
-  }
-
-  ctx.fillStyle="#c9b49a";
-  ctx.beginPath();ctx.ellipse(-64,-2,12,7,.15,0,Math.PI*2);ctx.fill();
-  ctx.beginPath();ctx.ellipse(64,-2,12,7,-.15,0,Math.PI*2);ctx.fill();
-
-  ctx.fillStyle="#141114";ctx.beginPath();ctx.ellipse(0,-164,19,24,0,0,Math.PI*2);ctx.fill();
-  const maskGrad=ctx.createRadialGradient(-4,-140,4,0,-138,30);
-  maskGrad.addColorStop(0,"#f5eee0");maskGrad.addColorStop(1,"#b3a590");
-  ctx.fillStyle=maskGrad;ctx.beginPath();ctx.ellipse(0,-136,23,28,0,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle="#3d332a";ctx.lineWidth=1.4;ctx.stroke();
-
-  const angry=state.turn==="enemy"||risk>=.5||state.enemyHp<=1;
-  ctx.fillStyle="#160f14";
-  ctx.beginPath();ctx.ellipse(-8.5,-140,5.2,2.8,-.18,0,Math.PI*2);ctx.fill();
-  ctx.beginPath();ctx.ellipse(8.5,-140,5.2,2.8,.18,0,Math.PI*2);ctx.fill();
-  if(angry){
-    ctx.fillStyle=state.enemyHurt>0?"#fff":"#ff334b";
-    ctx.shadowColor="#ff2244";ctx.shadowBlur=10;
-    ctx.beginPath();ctx.arc(-8.5,-140,2.3,0,Math.PI*2);ctx.arc(8.5,-140,2.3,0,Math.PI*2);ctx.fill();
-    ctx.shadowBlur=0;
-  }
-  ctx.strokeStyle="#381d22";ctx.lineWidth=2;
-  ctx.beginPath();ctx.moveTo(-8,-123);ctx.quadraticCurveTo(0,angry?-117:-126,8,-123);ctx.stroke();
-
-  if(state.enemyHp<=2){
-    ctx.strokeStyle="#26181a";ctx.lineWidth=1.5;
-    ctx.beginPath();ctx.moveTo(11,-160);ctx.lineTo(6,-146);ctx.lineTo(12,-137);ctx.stroke();
-  }
-  if(state.enemyHp<=1){
-    ctx.strokeStyle="#6a1525";ctx.lineWidth=1.8;
-    ctx.beginPath();ctx.moveTo(-13,-154);ctx.lineTo(-5,-140);ctx.lineTo(-10,-128);ctx.lineTo(-3,-119);ctx.stroke();
-  }
-  ctx.restore();
-}
-
-function drawTableProps(now,tl,tr,topY){
-  ctx.fillStyle="#241510";ctx.beginPath();ctx.roundRect(tl-18,topY-10,17,50,5);ctx.fill();
-  ctx.fillStyle="#3a2117";ctx.fillRect(tl-13,topY-22,7,14);
-  ctx.fillStyle="#d6c8ad";ctx.fillRect(tl-16,topY+6,13,15);
-
-  const cx=tr+12,cy=topY+24;
-  ctx.fillStyle="#efe5cf";ctx.fillRect(cx-5,cy-22,10,24);
-  ctx.fillStyle="#453322";ctx.fillRect(cx-9,cy,18,5);
-  const flk=Math.sin(now/85)*1.8;
-  const fg=ctx.createRadialGradient(cx+flk,cy-28,2,cx,cy-28,34);
-  fg.addColorStop(0,"rgba(255,215,110,.65)");fg.addColorStop(1,"rgba(255,140,30,0)");
-  ctx.fillStyle=fg;ctx.beginPath();ctx.arc(cx,cy-28,34,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle="#ffea99";ctx.beginPath();ctx.ellipse(cx+flk,cy-28,3.5,7,0,0,Math.PI*2);ctx.fill();
-}
-
 function drawHexTube(now,risk){
-  const cx=W/2,cy=H*.615;
+  const cx=W/2,cy=H*.59;
   let tilt=0,dy=0;
-  if(state.anim.type==="pull_self"){tilt=Math.sin(state.anim.t*Math.PI)*.22;dy=Math.sin(state.anim.t*Math.PI)*16;}
-  else if(state.anim.type==="pull_enemy"){tilt=-Math.sin(state.anim.t*Math.PI)*.26;dy=-Math.sin(state.anim.t*Math.PI)*20;}
-  const shiver=risk>=.5?Math.sin(now/34)*2.4:0;
+  if(state.anim.type==="pull_self"){tilt=Math.sin(state.anim.t*Math.PI)*.22;dy=Math.sin(state.anim.t*Math.PI)*18;}
+  else if(state.anim.type==="pull_enemy"){tilt=-Math.sin(state.anim.t*Math.PI)*.26;dy=-Math.sin(state.anim.t*Math.PI)*22;}
+  const shiver=risk>=.5?Math.sin(now/34)*2.2:0;
 
   ctx.save();ctx.translate(cx+shiver,cy+dy);ctx.rotate(tilt);
 
-  ctx.fillStyle="rgba(18,10,4,.54)";ctx.beginPath();ctx.ellipse(0,46,52,14,0,0,Math.PI*2);ctx.fill();
+  /* 檜テーブルへのリアルな接地ドロップシャドウ */
+  const sh=ctx.createRadialGradient(0,50,8,0,52,66);
+  sh.addColorStop(0,"rgba(15,8,2,.72)");sh.addColorStop(1,"rgba(15,8,2,0)");
+  ctx.fillStyle=sh;ctx.beginPath();ctx.ellipse(0,52,66,20,0,0,Math.PI*2);ctx.fill();
+
   if(state.doubleDmg){
-    const ag=ctx.createRadialGradient(0,0,18,0,0,88);
-    ag.addColorStop(0,"rgba(255,210,85,.55)");ag.addColorStop(1,"rgba(255,210,85,0)");
-    ctx.fillStyle=ag;ctx.beginPath();ctx.arc(0,0,88,0,Math.PI*2);ctx.fill();
+    const ag=ctx.createRadialGradient(0,0,18,0,0,94);
+    ag.addColorStop(0,"rgba(255,210,85,.58)");ag.addColorStop(1,"rgba(255,210,85,0)");
+    ctx.fillStyle=ag;ctx.beginPath();ctx.arc(0,0,94,0,Math.PI*2);ctx.fill();
   }
   if(state.hoverZone==="self"&&state.turn==="player"&&!state.busy){
-    ctx.strokeStyle="rgba(140,240,185,.65)";ctx.lineWidth=2;
-    ctx.beginPath();ctx.ellipse(0,46,60,18,0,0,Math.PI*2);ctx.stroke();
+    ctx.strokeStyle="rgba(140,245,185,.7)";ctx.lineWidth=2;
+    ctx.beginPath();ctx.ellipse(0,48,58,18,0,0,Math.PI*2);ctx.stroke();
   }
 
-  const lCol=state.turn==="enemy"?"#3b173c":"#531f19";
-  const mCol=state.turn==="enemy"?"#5c265d":"#7d3026";
-  const rCol=state.turn==="enemy"?"#2c102d":"#3d1511";
-  ctx.fillStyle=lCol;ctx.beginPath();ctx.moveTo(-40,-42);ctx.lineTo(-20,-34);ctx.lineTo(-17,44);ctx.lineTo(-34,34);ctx.closePath();ctx.fill();
-  ctx.fillStyle=mCol;ctx.beginPath();ctx.moveTo(-20,-34);ctx.lineTo(20,-34);ctx.lineTo(17,44);ctx.lineTo(-17,44);ctx.closePath();ctx.fill();
-  ctx.fillStyle=rCol;ctx.beginPath();ctx.moveTo(20,-34);ctx.lineTo(40,-42);ctx.lineTo(34,34);ctx.lineTo(17,44);ctx.closePath();ctx.fill();
+  /* リアル漆塗り風の六角筒（3面グラデーション＋ツヤ） */
+  const gL=ctx.createLinearGradient(-44,0,-20,0);gL.addColorStop(0,"#3c1410");gL.addColorStop(1,"#5b2019");
+  const gM=ctx.createLinearGradient(-22,0,22,0);gM.addColorStop(0,"#7e2d22");gM.addColorStop(.45,"#98382a");gM.addColorStop(1,"#5e2018");
+  const gR=ctx.createLinearGradient(20,0,44,0);gR.addColorStop(0,"#441611");gR.addColorStop(1,"#260b08");
 
-  ctx.fillStyle=state.turn==="enemy"?"#6f3170":"#943d30";
-  ctx.beginPath();ctx.moveTo(-40,-42);ctx.lineTo(-20,-54);ctx.lineTo(20,-54);ctx.lineTo(40,-42);ctx.lineTo(20,-34);ctx.lineTo(-20,-34);ctx.closePath();ctx.fill();
-  ctx.fillStyle="#120a09";ctx.beginPath();ctx.ellipse(0,-44,15,5.5,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=gL;ctx.beginPath();ctx.moveTo(-42,-44);ctx.lineTo(-21,-36);ctx.lineTo(-17,46);ctx.lineTo(-35,36);ctx.closePath();ctx.fill();
+  ctx.fillStyle=gM;ctx.beginPath();ctx.moveTo(-21,-36);ctx.lineTo(21,-36);ctx.lineTo(17,46);ctx.lineTo(-17,46);ctx.closePath();ctx.fill();
+  ctx.fillStyle=gR;ctx.beginPath();ctx.moveTo(21,-36);ctx.lineTo(42,-44);ctx.lineTo(35,36);ctx.lineTo(17,46);ctx.closePath();ctx.fill();
 
-  ctx.strokeStyle=state.doubleDmg?"#ffe68f":"#c99c46";ctx.lineWidth=2;ctx.strokeRect(-13,-21,26,48);
+  /* 天面＋穴 */
+  ctx.fillStyle="#8a3326";
+  ctx.beginPath();ctx.moveTo(-42,-44);ctx.lineTo(-21,-56);ctx.lineTo(21,-56);ctx.lineTo(42,-44);ctx.lineTo(21,-36);ctx.lineTo(-21,-36);ctx.closePath();ctx.fill();
+  ctx.strokeStyle="rgba(255,220,165,.28)";ctx.lineWidth=1.2;ctx.stroke();
+  ctx.fillStyle="#0d0706";ctx.beginPath();ctx.ellipse(0,-46,15,5.5,0,0,Math.PI*2);ctx.fill();
+
+  /* 金帯＆和紙ラベル（「福」⇄「呪」） */
+  ctx.fillStyle="#efe3c4";ctx.strokeStyle=state.doubleDmg?"#ffe37d":"#b88a38";ctx.lineWidth=2;
+  ctx.fillRect(-13,-22,26,50);ctx.strokeRect(-13,-22,26,50);
   const haunted=state.turn==="enemy"||(risk>=.5&&Math.sin(now/70)>0.15);
-  ctx.fillStyle="#f3e5c2";ctx.font="bold 23px 'Shippori Mincho',serif";ctx.textAlign="center";
+  ctx.fillStyle=haunted?"#7c1420":"#1c1613";
+  ctx.font="800 22px 'Shippori Mincho',serif";ctx.textAlign="center";
   ctx.fillText(haunted?"呪":"福",0,11);
 
+  /* 中から覗く竹串（透視の塩を使うと先頭1本が光る） */
   const sticks=Math.min(7,state.safe+state.curse);
   for(let i=0;i<sticks;i++){
     const sx=-9+(i-sticks/2+.5)*3.2;
     const isTop=i===sticks-1;
-    let col="#dfc07b";
+    let col="#dfc280";
     if(isTop&&state.peeked)col=state.peeked==="safe"?"#5ef2a8":"#ff3b5c";
-    ctx.strokeStyle=col;ctx.lineWidth=isTop&&state.peeked?4:2.6;
-    ctx.beginPath();ctx.moveTo(sx,-44);ctx.lineTo(sx*1.3,-66-(i%2)*6);ctx.stroke();
+    ctx.strokeStyle=col;ctx.lineWidth=isTop&&state.peeked?4:2.5;
+    ctx.beginPath();ctx.moveTo(sx,-46);ctx.lineTo(sx*1.3,-68-(i%2)*6);ctx.stroke();
   }
   ctx.restore();
 }
@@ -1263,12 +1305,12 @@ function drawActiveAnim(){
   ctx.save();
   if(state.anim.type==="pull_self"||state.anim.type==="pull_enemy"){
     const toEnemy=state.anim.type==="pull_enemy";
-    const y=H*.55+(toEnemy?-p*H*.2:p*H*.22);
+    const y=H*.54+(toEnemy?-p*H*.22:p*H*.22);
     const col=state.anim.stickType==="curse"?"#ff2e4c":"#f5d06e";
     ctx.strokeStyle=col;ctx.lineWidth=6;ctx.shadowColor=col;ctx.shadowBlur=16;
     ctx.beginPath();ctx.moveTo(W/2,y-20);ctx.lineTo(W/2,y+20);ctx.stroke();
   }else if(state.anim.type==="seal"){
-    const x=W/2+(p-.5)*140,y=H*.58-Math.sin(p*Math.PI)*55;
+    const x=W/2+(p-.5)*140,y=H*.56-Math.sin(p*Math.PI)*55;
     ctx.translate(x,y);ctx.rotate(p*2.4);
     ctx.fillStyle="#f7eed8";ctx.strokeStyle="#c9302c";ctx.lineWidth=2;
     ctx.fillRect(-14,-22,28,44);ctx.strokeRect(-14,-22,28,44);
@@ -1277,38 +1319,110 @@ function drawActiveAnim(){
   ctx.restore();
 }
 
-/* 称号＆リザルト */
+/* ================================
+   悔しさを煽る「自動敗因／勝因分析」＆称号
+   ================================ */
+function analyzeCause(won){
+  const f=state.lastFatal;
+  const leftNames=state.playerItems.map(id=>ITEM_DEFS[id].name);
+  const hasHeal=state.playerItems.includes("sake");
+  const hasSalt=state.playerItems.includes("salt");
+  const hasMirror=state.playerItems.includes("mirror");
+
+  if(won){
+    if(state.playerHp===state.maxHp)return "一度も被弾せず完全制圧。占い師の読みを完全に上回った！";
+    if(state.comboKills>=1)return "倍掛け賽銭の一撃2ダメージが決まり、主導権を握り切った！";
+    if(state.lastFatal.mirrorUsed>=1)return "八咫鏡による運命反転が刺さり、見事な逆転勝利！";
+    if(state.playerHp===1)return "残りHP1の瀬戸際から執念の大逆転。度胸の勝利！";
+    return "冷静な確率計算と神器回しで占い師を打ち破った！";
+  }
+
+  /* 敗北時：一番悔しい敗因を優先的に特定 */
+  const pct=(f.risk*100).toFixed(1);
+  if(hasHeal){
+    return `手元に「🍵御神酒」を残したまま抱え落ちして敗北…飲んでいれば耐えられた！`;
+  }
+  if(f.actor==="player"&&f.risk>=.5){
+    return `呪い率 ${pct}% の高確率で欲を出して自分で引き、痛恨の自爆。${hasSalt?"（「🧂透視の塩」も温存していた…）":""}`;
+  }
+  if(hasSalt||hasMirror){
+    const unused=[hasSalt?"🧂透視の塩":null,hasMirror?"🪞八咫鏡":null].filter(Boolean).join("・");
+    return `${unused} を使い切らずに温存したまま押し切られて敗北。`;
+  }
+  if(f.boosted&&f.actor==="enemy"){
+    return `占い師の「💰倍掛け賽銭」による一撃2ダメージをモロに浴びて沈没！`;
+  }
+  if(f.wasBound){
+    return `「📿数珠縛り」で行動を封じられ、占い師の連続ターンを許して完敗。`;
+  }
+  if(state.enemyHp===1){
+    return `占い師の残りHPあと1のところまで追い詰めながら、最後の運に泣いた…悔しすぎる！`;
+  }
+  if(f.actor==="player"){
+    return `呪い率 ${pct}% の賭けに負けて自分で呪い串を引き抜いてしまった。`;
+  }
+  return `占い師に神器コンボで押し切られ、なす術なく2027年を奪われた（現在${state.loseStreak}連敗）。`;
+}
+
 const titleDefs=[
-  {name:"無傷の退魔師",test:s=>s.won&&s.playerHp===3},
-  {name:"電光石火の勝負師",test:s=>s.won&&s.elapsedMs<=40000},
+  {name:"無傷の退魔師",test:s=>s.won&&s.playerHp===4},
+  {name:"運命を裏返す鏡使い",test:s=>s.won&&s.lastFatal.mirrorUsed>=1},
   {name:"倍掛けコンボの達人",test:s=>s.won&&s.comboKills>=1},
   {name:"崖っぷちの逆転劇",test:s=>s.won&&s.playerHp===1},
-  {name:"連勝の豪運参拝者",test:s=>s.won&&s.streak>=3},
+  {name:"連勝の豪運参拝者",test:s=>s.won&&s.winStreak>=3},
   {name:"2027年大吉奪還者",test:s=>s.won},
+  {name:"抱え落ちの悔恨",test:s=>!s.won&&s.playerItems.length>=3},
   {name:"あと一歩の無念",test:s=>!s.won&&s.enemyHp===1},
-  {name:"悪霊の餌食",test:s=>!s.won}
+  {name:"占い師のカモ",test:s=>!s.won&&s.loseStreak>=2},
+  {name:"運命に呑まれし者",test:s=>!s.won}
 ];
+
 function finish(won){
   clearTimers();
   state.ended=true;state.busy=false;state.won=won;
   state.elapsedMs=state.startTime?performance.now()-state.startTime:0;
-  if(won){state.wins++;state.streak++;soundWin();launchConfetti();}
-  else{state.streak=0;}
-  localStorage.setItem("hexDuelWins",String(state.wins));
-  localStorage.setItem("hexDuelStreak",String(state.streak));
+  if(won){
+    state.wins++;state.winStreak++;state.loseStreak=0;
+    soundWin();launchConfetti();
+  }else{
+    state.losses++;state.loseStreak++;state.winStreak=0;
+  }
+  localStorage.setItem("hexDuelWins2",String(state.wins));
+  localStorage.setItem("hexDuelLosses2",String(state.losses));
+  localStorage.setItem("hexDuelWStreak2",String(state.winStreak));
+  localStorage.setItem("hexDuelLStreak2",String(state.loseStreak));
 
-  const title=(titleDefs.find(t=>t.test(state))||titleDefs[7]).name;
+  const cause=analyzeCause(won);
+  state.lastCause=cause;
+  const title=(titleDefs.find(t=>t.test(state))||titleDefs[titleDefs.length-1]).name;
   state.lastTitle=title;
-  let arr=[];
-  try{arr=JSON.parse(localStorage.getItem("hexDuelTitles")||"[]");}catch(e){}
-  if(!arr.includes(title))arr.push(title);
-  localStorage.setItem("hexDuelTitles",JSON.stringify(arr));
 
-  $("resultHeading").textContent=won?"悪霊撃破・大吉奪還！":"敗北・2027年は凶……";
+  let arr=[];
+  try{arr=JSON.parse(localStorage.getItem("hexDuelTitles2")||"[]");}catch(e){}
+  if(!arr.includes(title))arr.push(title);
+  localStorage.setItem("hexDuelTitles2",JSON.stringify(arr));
+
+  const totalGames=state.wins+state.losses;
+  const winRate=totalGames?Math.round((state.wins/totalGames)*100):0;
+
+  $("resultHeading").textContent=won?"占い師撃破・大吉奪還！":"敗北・2027年は凶……";
   $("resultMessage").textContent=won
-    ?"アイテムガチャと心理戦を制し、最高の大吉を掴み取った！"
-    :"悪霊の呪いに屈した……もう1戦、リベンジせよ。";
-  $("finalStats").innerHTML=`決着：<b>${fmtSec(state.elapsedMs)}</b> ／ <b>${state.turns}手</b><br>残HP：<b>${state.playerHp}/3</b> ／ <b>${state.streak}連勝</b>（通算${state.wins}勝）`;
+    ?"占い師「見事だ……2027年の大吉、確かに渡そう」"
+    :(state.loseStreak>=2
+      ?`占い師「おや、これで ${state.loseStreak}連敗 だぞ？ 悔しくないのか？」`
+      :"占い師「フフ……運も実力も、まだ私には届かぬな」");
+
+  const cBox=$("causeBox");
+  cBox.classList.toggle("win",won);
+  $("causeTitle").textContent=won?"【勝因分析】":"【今回の敗因】";
+  $("causeDetail").textContent=cause;
+
+  $("recWins").textContent=state.wins+"勝";
+  $("recLosses").textContent=state.losses+"敗";
+  $("recRate").textContent=winRate+"%";
+
+  const streakTxt=won?`${state.winStreak}連勝中`:`${state.loseStreak}連敗中`;
+  $("finalStats").innerHTML=`決着：<b>${fmtSec(state.elapsedMs)}</b>（${state.turns}手） ／ 残HP：<b>${state.playerHp}/${state.maxHp}</b> ／ <b>${streakTxt}</b>`;
   $("titleBadge").textContent="称号："+title;
   $("collection").innerHTML=`<b>称号図鑑（${arr.length}/${titleDefs.length}）</b><br>`+
     titleDefs.map(t=>`<span class="${arr.includes(t.name)?"unlocked":"locked"}">${arr.includes(t.name)?"◆":"◇"}${t.name}</span>`).join(" ");
@@ -1332,14 +1446,17 @@ function makeCard(){
   const x=c.getContext("2d");
   x.fillStyle="#14100d";x.fillRect(0,0,1000,700);
   x.strokeStyle="#e0b65a";x.lineWidth=10;x.strokeRect(28,28,944,644);
-  x.textAlign="center";x.fillStyle="#e0b65a";x.font="bold 40px serif";
-  x.fillText("呪いの六角筒 — 悪霊死合 —",500,120);
-  x.fillStyle=state.won?"#fff4d2":"#ff4d63";x.font="bold 88px serif";
-  x.fillText(state.won?"悪霊撃破・大吉！":"呪いに敗北……",500,265);
-  x.fillStyle="#f2e6cf";x.font="bold 36px sans-serif";
-  x.fillText(`決着 ${fmtSec(state.elapsedMs)} ／ ${state.turns}手 ／ 残HP ${state.playerHp}/3`,500,380);
-  x.fillText(`現在 ${state.streak}連勝（通算 ${state.wins}勝）`,500,445);
-  x.fillStyle="#ffd670";x.font="bold 38px serif";
+  x.textAlign="center";x.fillStyle="#e0b65a";x.font="bold 38px serif";
+  x.fillText("呪いの六角筒 — 占い師との死合 —",500,105);
+  x.fillStyle=state.won?"#fff4d2":"#ff4d63";x.font="bold 80px serif";
+  x.fillText(state.won?"占い師撃破・大吉！":"敗北・2027年は凶……",500,225);
+  const tot=state.wins+state.losses,rate=tot?Math.round(state.wins/tot*100):0;
+  x.fillStyle="#f2e6cf";x.font="bold 34px sans-serif";
+  x.fillText(`通算 ${state.wins}勝 ${state.losses}敗（勝率${rate}%） ／ ${fmtSec(state.elapsedMs)}`,500,325);
+  x.fillStyle=state.won?"#9bf0c2":"#ff9b9b";x.font="bold 26px sans-serif";
+  x.fillText((state.won?"勝因：":"敗因：")+state.lastCause.slice(0,34),500,405);
+  if(state.lastCause.length>34)x.fillText(state.lastCause.slice(34,68),500,445);
+  x.fillStyle="#ffd670";x.font="bold 36px serif";
   x.fillText("称号："+state.lastTitle,500,545);
   x.fillStyle="#a89a84";x.font="24px sans-serif";
   x.fillText("#呪いの六角筒 2027",500,620);
@@ -1349,11 +1466,12 @@ function makeCard(){
 function startNewMatch(){
   clearTimers();
   state.started=true;state.ended=false;state.won=false;state.busy=true;
-  state.playerHp=3;state.enemyHp=3;state.round=0;state.turn="player";
+  state.playerHp=4;state.enemyHp=4;state.round=0;state.turn="player";
   state.playerItems=[];state.enemyItems=[];
   state.peeked=null;state.enemyPeeked=null;state.doubleDmg=false;
   state.enemySkip=false;state.playerSkip=false;state.activeEnemySlot=-1;
   state.startTime=0;state.elapsedMs=0;state.turns=0;state.comboKills=0;
+  state.lastFatal={actor:"",target:"",risk:0,boosted:false,wasBound:false,selfMissCount:0,mirrorUsed:0};
   state.enemyHurt=0;state.playerHurt=0;state.anim={type:null,t:0,stickType:"safe"};
   $("slipCutin").classList.remove("show");
   $("resultModal").classList.remove("show");
@@ -1374,20 +1492,27 @@ $("selfBtn").onclick=()=>playerChoose("player");
 $("enemyBtn").onclick=()=>playerChoose("enemy");
 $("saveCard").onclick=()=>{const a=document.createElement("a");a.download="noroi-duel-result.png";a.href=makeCard().toDataURL("image/png");a.click();};
 $("shareBtn").onclick=()=>{
-  const text=`『呪いの六角筒』悪霊と1対1のおみくじ死合！\n${state.won?"悪霊撃破で2027年大吉奪還！":"悪霊の呪いに敗北……"}\n決着：${fmtSec(state.elapsedMs)}（${state.turns}手／残HP${state.playerHp}）\n称号：${state.lastTitle}\nhttps://nyanzuuei-droid.github.io/omikuzi/\n#呪いの六角筒 #2027年おみくじ #個人開発`;
+  const tot=state.wins+state.losses,rate=tot?Math.round(state.wins/tot*100):0;
+  const text=
+    `『呪いの六角筒』神社の占い師と1対1のおみくじ死合！\n`+
+    (state.won?"占い師撃破で2027年大吉奪還！":"占い師に敗北……悔しすぎる")+"\n"+
+    (state.won?"勝因：":"敗因：")+state.lastCause+"\n"+
+    `通算：${state.wins}勝${state.losses}敗（勝率${rate}%） ／ 称号：${state.lastTitle}\n`+
+    `https://nyanzuuei-droid.github.io/omikuzi/\n`+
+    `#呪いの六角筒 #2027年おみくじ #個人開発`;
   window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(text),"_blank","noopener");
 };
 
 canvas.addEventListener("pointermove",e=>{
   const r=canvas.getBoundingClientRect(),y=(e.clientY-r.top)/r.height;
-  state.hoverZone=y<.50?"enemy":(y<.72?"self":null);
+  state.hoverZone=y<.48?"enemy":(y<.68?"self":null);
 });
 canvas.addEventListener("pointerleave",()=>{state.hoverZone=null;});
 canvas.addEventListener("pointerdown",e=>{
   if(!state.started||state.ended||state.busy||state.turn!=="player")return;
   const r=canvas.getBoundingClientRect(),y=(e.clientY-r.top)/r.height;
-  if(y>=.22&&y<.50)playerChoose("enemy");
-  else if(y>=.50&&y<.72)playerChoose("player");
+  if(y>=.20&&y<.48)playerChoose("enemy");
+  else if(y>=.48&&y<.68)playerChoose("player");
 });
 document.addEventListener("keydown",e=>{
   if(e.repeat||!state.started||state.ended||state.busy||state.turn!=="player")return;
